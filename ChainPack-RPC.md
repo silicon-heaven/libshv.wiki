@@ -55,10 +55,6 @@ example: Int[] = {1,2,3}:  11000111|00000011|00000010|00000100|00000110
 
 ##### TERM
 Special type. Terminates packed List and Map elements
-##### META_TYPE_ID
-Optimization type, packed as UInt. Used to save 1 byte when META_TYPE_ID is added to value 
-##### META_TYPE_NAMESPACE_ID
-Optimization type, packed as UInt. Used to save 1 byte when META_TYPE_ID is added to value 
 ##### FALSE
 No packed data after *TypeInfo*. Optimization type, Used to save 1 byte when bool value is packed 
 ##### TRUE
@@ -167,7 +163,7 @@ example:
 like IMap, but used for meta data storage
 
 ### RpcValue with MetaData
-MetaData are prepend before packed RpcValue in form of types `META_TYPE_ID`, `META_TYPE_NAMESPACE_ID` or `MetaIMap`
+MetaData are prepend before packed RpcValue in form of `MetaIMap`
 
 example:
 ```
