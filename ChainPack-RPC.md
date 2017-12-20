@@ -173,30 +173,26 @@ example:
 ## RPC
 ChainPack RPC is relaxed form of JSON RPC, for example `jsonrpc` key is not required
 
-Each RPC message is coded as `IMap` with `MetaTypeNameSpaceId == 0 (Global)` and `MetaTypeId == 1 (ChainPackRpcMessage)`. Meta types are defined in `metatypes.h`
+Each RPC message is coded as `IMap` with `MetaTypeNameSpaceId == 0 (DefaultNS)` and `MetaTypeId == 1 (ChainPackRpcMessage)`. Meta types are defined in `metatypes.h`
 
-Defined ChainPackRpc message keys (`rpcmessage.h`):
+RequestId and RpcCallType are transmitted in message metadata. This allows us to get this information without parsing whole message. Broker can route messages according to this information without inspecting their content.
+
+Defined ChainPack meta keys (`metatypes.h`):
+```c++
+struct Tag { enum Enum {Invalid = -1, MetaTypeId = 1, MetaTypeNameSpaceId, USER = 8 }; };
 ```
-struct Key {
-	enum Enum {
-		Id = 1,
-		Method,
-		Params,
-		Result,
-		Error,
-		ErrorCode,
-		ErrorMessage,
-		MAX_KEY
-	};
-};
+Defined ChainPackRpc message keys (`rpcmessage.h`):
+```c++
+struct Tag { enum Enum {RequestId = meta::Tag::USER, RpcCallType, DeviceId, MAX};};
+struct Key { enum Enum {Method = 1, Params, Result, Error, ErrorCode, ErrorMessage, MAX};};
 ```
 example:
 ```
 RpcRequest Id=123, method="foo", params = {"a": 45, "b":  "bar", "c": [1,2,3]}
-<1:1u>{1:123u,2:"foo",3:{"a":45,"b":"bar","c":[1,2,3]}}:  10000001|00000001|10001111|00000011|00000001|10000110|01111011|00000010|10001011|00000011|01100110|01101111|01101111|00000011|10001110|00000011|00000001|01100001|01101101|00000001|01100010|10001011|00000011|01100010|01100001|01110010|00000001|01100011|10001101|00000011|01000001|01000010|01000011
+<1:1u,8:123>{1:"foo",2:{"a":45,"b":"bar","c":[1,2,3]}}:  10000001|00000001|10001111|00000011|00000001|10000110|01111011|00000010|10001011|00000011|01100110|01101111|01101111|00000011|10001110|00000011|00000001|01100001|01101101|00000001|01100010|10001011|00000011|01100010|01100001|01110010|00000001|01100011|10001101|00000011|01000001|01000010|01000011
 
 RpcResponse Id=123, result=42
-<1:1u>{1:123u,4:42u}:  10000001|00000001|10001111|00000010|00000001|10000110|01111011|00000100|00101010
+<1:1u,8:123>{3:42u}:  10000001|00000001|10001111|00000010|00000001|10000110|01111011|00000100|00101010
 
 ```
 
