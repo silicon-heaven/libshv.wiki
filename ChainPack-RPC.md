@@ -1,7 +1,7 @@
 # ChainPack RPC
 
 ## RpcValue
-Very similar to JSON/MessagePack, but each value can have meta information(s) attached. Meta info is of form `int_key->RpcValue`.
+Very similar to JSON/MessagePack, but each value can have meta information(s) attached. Meta info is of form of dictionary `int_key->RpcValue`, see `MetaIMap` type.
 
 There are more types than JSON offers, like TimeStamp or Blob
 
