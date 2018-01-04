@@ -28,6 +28,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 137 89 10001001 Map
 138 8a 10001010 IMap
 139 8b 10001011 MetaIMap
+140 8c 10001100 Decimal
 192 c0 11000000 Null_Array
 193 c1 11000001 UInt_Array
 194 c2 11000010 Int_Array
@@ -40,6 +41,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 201 c9 11001001 Map_Array
 202 ca 11001010 IMap_Array
 203 cb 11001011 MetaIMap_Array
+204 cc 11001100 Decimal_Array
 253 fd 11111101 FALSE
 254 fe 11111110 TRUE
 255 ff 11111111 TERM
@@ -105,7 +107,7 @@ Int(3):    01000011
 Int(81):  10001000|01000000|01010001
 Int(-81): 10001000|11000000|01010001
 ```
-##### Double (deprecated)
+##### Double 
 64 bit blob
 example:
 ```
