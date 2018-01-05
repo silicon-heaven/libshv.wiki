@@ -68,16 +68,15 @@ Values 0-63 are packed directly in TypeInfo to save one byte.
 
 LSB is less significant byte
 ```
-   0 ... 127              |0|x|x|x|x|x|x|x|<-- LSB
-  128 ... 16383 (2^14-1)  |1|0|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-2^14 ... 2097151 (2^21-1) |1|1|0|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-                          |1|1|1|0|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-                          |1|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
-                          n ==  0 -> 4 bytes (32 bit number)
-                          n ==  1 -> 5 bytes
-                          n == 13 -> 18 bytes
-                          n == 14 -> for future (number of bytes will be specified in next byte)
-                          n == 15 -> not used, to not be mixed with TERM
+ 0 ...  7 bits  1  byte  |0|x|x|x|x|x|x|x|<-- LSB
+ 8 ... 14 bits  2  bytes |1|0|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+15 ... 21 bits  3  bytes |1|1|0|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+22 ... 28 bits  4  bytes |1|1|1|0|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+29+       bits  5+ bytes |1|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
+                    n ==  0 ->  4 bytes number (32 bit number)
+                    n ==  1 ->  5 bytes number
+                    n == 14 -> 18 bytes number
+                    n == 15 -> for future (number of bytes will be specified in next byte)
 ```
 example:
 ```
@@ -88,24 +87,49 @@ UInt(59049): 10000111|11000000|11100110|10101001
 ##### Int
 Values 0-63 are packed directly in TypeInfo like `64+n` to save one byte.
 
+Signed int is stored in the same way as the unsigned one, the only difference is that the sign bit is stored at possition marked by `s`
+
 LSB is less significant byte
+
 s is sign bit
 ```
-   0 ... 63              |s|0|x|x|x|x|x|x|<-- LSB
-  64 ... 2^13-1          |s|1|0|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-2^13 ... 2^20-1          |s|1|1|0|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-                         |s|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
-                          n ==  0 -> 3 bytes
-                          n ==  1 -> 4 bytes
-                          n == 13 -> 17 bytes
-                          n == 14 -> for future (number of bytes will be specified in next byte)
-                          n == 15 -> not used, to not be mixed with TERM
+ 0 ...  7 bits  1  byte  |0|s|x|x|x|x|x|x|<-- LSB
+ 8 ... 14 bits  2  bytes |1|0|s|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+15 ... 21 bits  3  bytes |1|1|0|s|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+22 ... 28 bits  4  bytes |1|1|1|0|s|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
+29+       bits  5+ bytes |1|1|1|1|n|n|n|n| |s|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
+                    n ==  0 ->  4 bytes number (32 bit number)
+                    n ==  1 ->  5 bytes number
+                    n == 14 -> 18 bytes number
+                    n == 15 -> for future (number of bytes will be specified in next byte)
 ```
 example:
 ```
-Int(3):    01000011
-Int(81):  10001000|01000000|01010001
-Int(-81): 10001000|11000000|01010001
+             4            0x4 ... len:  1  dump:  01000100
+            16           0x10 ... len:  1  dump:  01010000
+            64           0x40 ... len:  3  dump:  10000010|10000000|01000000
+          1024          0x400 ... len:  3  dump:  10000010|10000100|00000000
+          4096         0x1000 ... len:  3  dump:  10000010|10010000|00000000
+         16384         0x4000 ... len:  4  dump:  10000010|11000000|01000000|00000000
+        262144        0x40000 ... len:  4  dump:  10000010|11000100|00000000|00000000
+       1048576       0x100000 ... len:  5  dump:  10000010|11100000|00010000|00000000|00000000
+       4194304       0x400000 ... len:  5  dump:  10000010|11100000|01000000|00000000|00000000
+      67108864      0x4000000 ... len:  5  dump:  10000010|11100100|00000000|00000000|00000000
+     268435456     0x10000000 ... len:  6  dump:  10000010|11110000|00010000|00000000|00000000|00000000
+    1073741824     0x40000000 ... len:  6  dump:  10000010|11110000|01000000|00000000|00000000|00000000
+   17179869184    0x400000000 ... len:  7  dump:  10000010|11110001|00000100|00000000|00000000|00000000|00000000
+   68719476736   0x1000000000 ... len:  7  dump:  10000010|11110001|00010000|00000000|00000000|00000000|00000000
+  274877906944   0x4000000000 ... len:  7  dump:  10000010|11110001|01000000|00000000|00000000|00000000|00000000
+ 4398046511104  0x40000000000 ... len:  8  dump:  10000010|11110010|00000100|00000000|00000000|00000000|00000000|00000000
+17592186044416 0x100000000000 ... len:  8  dump:  10000010|11110010|00010000|00000000|00000000|00000000|00000000|00000000
+70368744177664 0x400000000000 ... len:  8  dump:  10000010|11110010|01000000|00000000|00000000|00000000|00000000|00000000
+     -4 ... len:  2  dump:  10000010|01000100
+    -16 ... len:  2  dump:  10000010|01010000
+    -64 ... len:  3  dump:  10000010|10100000|01000000
+  -1024 ... len:  3  dump:  10000010|10100100|00000000
+  -4096 ... len:  3  dump:  10000010|10110000|00000000
+ -16384 ... len:  4  dump:  10000010|11010000|01000000|00000000
+-262144 ... len:  4  dump:  10000010|11010100|00000000|00000000
 ```
 ##### Double 
 64 bit blob
