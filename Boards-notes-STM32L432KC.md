@@ -2,7 +2,11 @@
 
 compile
 ```sh
-
+cd /home/fanda/proj/nx/nuttx
+make distclean
+./tools/configure.sh nucleo-l432kc/nsh
+make menuconfig # select GNU ARM tool-chain
+make
 ```
 run openOCD
 ```sh
