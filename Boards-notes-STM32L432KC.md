@@ -17,4 +17,7 @@ command openOCD via telnet to flash device
 ```sh
 > program /home/fanda/proj/nx/nuttx/nuttx verify reset
 ```
-
+connect to serial console (press ENTER twice to show prompt)
+```sh
+minicom -D /dev/ttyACM0 
+```
