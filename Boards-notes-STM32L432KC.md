@@ -15,6 +15,6 @@ telnet localhost 4444
 ```
 command openOCD via telnet to flash device
 ```sh
-> program /home/fanda/proj/mbed-proj/first-program/BUILD/MTS_DRAGONFLY_F411RE/GCC_ARM/nuttx.elf verify reset
+> program /home/fanda/proj/nx/nuttx/nuttx verify reset
 ```
 
