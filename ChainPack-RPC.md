@@ -260,11 +260,11 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 
 **CPON extensions:**
 
-* MetaIMap - < .... >, example <3:42u, 4:"abc">
-* IMap - i{ .... }, example i{3:42u, 4:"abc"}
-* Array - a[ .... ], example a[1,2,3,4,5], type of array is type of first element, all the elemnts shold be of the same type, check is made by parser
-* UInt - u suffix, example 123u is UInt(123)
-* Decimal - n suffix, example 123.45n is Decimal(12345, 2)
-* Blob - x prefix, example x"<HEX coded data>" is Blob(<HEX coded data>)
-* DateTime - d prefix, example d"2017-05-03T15:52:31.123"
+* MetaIMap - `< .... >`, example `<3:42u, 4:"abc">`
+* IMap - `i{ .... }`, example `i{3:42u, 4:"abc"}`
+* Array - `a[ .... ]`, example `a[1,2,3,4,5]`, type of array is type of first element, all the elemnts shold be of the same type, check is made by parser
+* UInt - u suffix, example `123u` is `UInt(123)`
+* Decimal - n suffix, example `123.45n` is `Decimal(12345, 2)`
+* Blob - x prefix, example `x"<HEX coded data>"` is `Blob(<HEX coded data>)`
+* DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
  
