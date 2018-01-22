@@ -208,7 +208,7 @@ example:
 | UInt key_1 | RpcValue_1 | ... | UInt key_n | RpcValue_n | TERM |
 +------------+------------+-----+------------+------------+------+
 example:
-{1:"foo",2:"bar",333:15}
+i{1:"foo",2:"bar",333:15}
 10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
 ##### MetaIMap
@@ -225,7 +225,7 @@ example:
 ## RPC
 ChainPack RPC is relaxed form of JSON RPC, for example `jsonrpc` key is not required
 
-Each RPC message is coded as `IMap` with `MetaTypeNameSpaceId == 0 (DefaultNS)` and `MetaTypeId == 1 (ChainPackRpcMessage)`. Meta types are defined in `metatypes.h`
+Each RPC message is coded as `IMap` with `MetaTypeNameSpaceId == 1 (ChainPackNS)` and `MetaTypeId == 1 (ChainPackRpcMessage)`. Meta types are defined in `metatypes.h`
 
 RequestId and RpcCallType are transmitted in message metadata. This allows us to get this information without parsing whole message. Broker can route messages according to this information without inspecting their content.
 
@@ -241,10 +241,10 @@ struct Key { enum Enum {Method = 1, Params, Result, Error, ErrorCode, ErrorMessa
 example:
 ```
 RpcRequest Id=123, method="foo", params = {"a": 45, "b":  "bar", "c": [1,2,3]}
-<1:1u,8:123>{1:"foo",2:{"a":45,"b":"bar","c":[1,2,3]}}:  10000001|00000001|10001111|00000011|00000001|10000110|01111011|00000010|10001011|00000011|01100110|01101111|01101111|00000011|10001110|00000011|00000001|01100001|01101101|00000001|01100010|10001011|00000011|01100010|01100001|01110010|00000001|01100011|10001101|00000011|01000001|01000010|01000011
+<1:1u,8:123>i{1:"foo",2:{"a":45,"b":"bar","c":[1,2,3]}}:  10000001|00000001|10001111|00000011|00000001|10000110|01111011|00000010|10001011|00000011|01100110|01101111|01101111|00000011|10001110|00000011|00000001|01100001|01101101|00000001|01100010|10001011|00000011|01100010|01100001|01110010|00000001|01100011|10001101|00000011|01000001|01000010|01000011
 
 RpcResponse Id=123, result=42
-<1:1u,8:123>{3:42u}:  10000001|00000001|10001111|00000010|00000001|10000110|01111011|00000100|00101010
+<1:1u,8:123>i{3:42u}:  10000001|00000001|10001111|00000010|00000001|10000110|01111011|00000100|00101010
 
 ```
 
@@ -255,3 +255,15 @@ MessagePack 18 bytes
 
 ChainPack `|Map|2|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|` 19 bytes
 
+## CPON ChainPack Object Notation
+Superset of JSON, same as JSON for types Map, List, String, int, double
+
+**CPON extensions:**
+
+* IMap - i{ .... }, example i{3:42u, 4:"abc"}
+* Array - a[ .... ], example a[1,2,3,4,5], type of array is type of first element, all the elemnts shold be of the same type, check is made by parser
+* UInt - u suffix, example 123u is UInt(123)
+* Decimal - n suffix, example 123.45n is Decimal(12345, 2)
+* Blob - x prefix, example x"<HEX coded data>" is Blob(<HEX coded data>)
+* DateTime - d prefix, example d"2017-05-03T15:52:31.123"
+ 
