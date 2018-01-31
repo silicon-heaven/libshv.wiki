@@ -176,11 +176,12 @@ Blob("fpowf\u0000sapofkpsaokfsa"):  10001010|00010100|01100110|01110000|01101111
 ```
 ##### String
 like Blob
+
 ##### DateTime
-like Int, msecs since epoch
+like Int, msecs since epoch + 5 bit signed offset to UTC
 example:
 ```
-2017-05-03T15:52:31.123:  10001100|11010110|11111001|11101001|10101011|10110110|00100110
+2017-05-03T15:52:31.123+10: 10001100|11010110|11111001|11101001|10101011|10110110|00100110
 ```
 ##### List
 ```
