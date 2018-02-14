@@ -77,8 +77,9 @@ LSB is less significant byte
 29+       bits  5+ bytes |1|1|1|1|n|n|n|n| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| |x|x|x|x|x|x|x|x| ... <-- LSB
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
-                    n == 14 -> 18 bytes number
-                    n == 15 -> for future (number of bytes will be specified in next byte)
+                    n == 13 -> 17 bytes number
+                    n == 14 -> for future (number of bytes will be specified in next byte)
+                    n == 15 -> not used because it is TERM type
 ```
 example:
 ```
