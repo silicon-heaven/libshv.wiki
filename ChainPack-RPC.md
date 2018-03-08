@@ -174,7 +174,7 @@ one byte, 0 - false, 1 - true
 | UInt length | data    |
 +-------------+---------+
 example:
-Blob("fpowf\u0000sapofkpsaokfsa"):  10001010|00010100|01100110|01110000|01101111|01110111|01100110|00000000|01110011|01100001|01110000|01101111|01100110|01101011|01110000|01110011|01100001|01101111|01101011|01100110|01110011|01100001
+x"fpowf\u0000sapofkpsaokfsa":  10001010|00010100|01100110|01110000|01101111|01110111|01100110|00000000|01110011|01100001|01110000|01101111|01100110|01101011|01110000|01110011|01100001|01101111|01101011|01100110|01110011|01100001
 ```
 ##### String
 like Blob
@@ -240,11 +240,11 @@ example:
 i{1:"foo",2:"bar",333:15}
 10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
-##### MetaIMap
+##### MetaMap
 like IMap, but used for meta data storage
 
 ### RpcValue with MetaData
-MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaData may contain UInt and String keys.
+MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain UInt and String keys.
 
 example:
 ```
