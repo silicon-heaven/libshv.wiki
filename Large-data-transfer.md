@@ -1,6 +1,17 @@
-# Large data transfer
+# Large data transfer, streaming, rsh
 
-## client message is too large
+## How to get large files like logs or video stream from devices?
+
+1. client1 should call RPC method like `tunnel` or something on remote client2 node, return value will be new tunnel handle
+1. client2 will create new RPC connection to broker with ID/credentials from `tunnel` command params
+1. client1 will create new RPC connection to broker with tunnel handle
+1. client2 will send data available to client1 through tunnel using RpcNotify
+1. client1 will send data to client2 through tunnel using RpcNotify
+1. when no more data is available on client2 side, then it closes connection to destroy tunnel
+1. when client1 wants to destroy tunnel, then it simply closes its connection
+
+
+## OBSOLETE client message is too large
 
 1. open slave socket (knock-knock with clientId of master socket)
 1. send message
