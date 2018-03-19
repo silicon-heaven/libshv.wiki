@@ -11,3 +11,6 @@ get node value
 
 ## set
 set node value
+
+## chng
+node value changed notification, cannot be called explicitly
