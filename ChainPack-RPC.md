@@ -191,6 +191,10 @@ bit 1: has not msec part flag
 * `val <<= 2`
 * set flags for TZ and msec part
 
+note:
+
+Current libshv implementation stores datetime msecs in `signed 57 bit int`. This covers dates from year `-2282913` to `2284931`
+
 example:
 ```
 d"2018-02-02 0:00:00.001"       len:  2  dump:  10001101|00000100
