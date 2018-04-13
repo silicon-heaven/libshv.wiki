@@ -1,6 +1,7 @@
 # Well known methods
 
 ## ls
+`ls([pattern[method_1, ..., method_n]])`
 list node children
 
 ## dir
