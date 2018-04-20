@@ -9,7 +9,7 @@ list node children
 * attributes: bitfield of method attribute values to return. Currently supported attributes:
   1. `HasChildren` = 1 << 0
 
-* return: [[node_id_1 [, ret_1, ..., ret_n], ..., [node_id_n [, ret_1, ..., ret_n]]
+* return: `[[node_id_1 [, ret_1, ..., ret_n], ..., [node_id_n [, ret_1, ..., ret_n]]`
 
 ## dir
 list node methods
@@ -21,7 +21,7 @@ list node methods
   1. `Signature` = 1 << 0
   1. `IsSignal` = 1 << 1 
 
-* return: [[method_1 [, attr_val_1, ..., attr_val_n], ..., [node_id_n [, attr_val_1, ..., attr_val_n]]
+* return: `[[method_1 [, attr_val_1, ..., attr_val_n], ..., [node_id_n [, attr_val_1, ..., attr_val_n]]`
 
 ## get
 get node value
