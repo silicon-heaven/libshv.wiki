@@ -14,7 +14,7 @@ client: `<id:2u, method:"login">i{params:{"login":{"password":"b4b7dac845a8eb2b9
 
 server: `<8:2u>i{2u:{"clientId":68384}}`
 
-server: <8:1u>i{2u:{"nonce":"2101306386"}}
+server: `<8:1u>i{2u:{"nonce":"2101306386"}}`
 
 ## ping
 
