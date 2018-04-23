@@ -5,7 +5,7 @@ client starts handshake with server when TCP connection is established
 
 client: `<id:1u, method:"hello">i{}`
 
-server: <8:1u>i{2u:{"nonce":"2101306386"}}
+server: `<8:1u>i{2u:{"nonce":"2101306386"}}`
 
 ## login
 client authorization to server when `hello` response is received
