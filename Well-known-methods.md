@@ -16,6 +16,10 @@ server: `<8:2u>i{2u:{"clientId":68384}}`
 
 server: <8:1u>i{2u:{"nonce":"2101306386"}}
 
+## ping
+
+client calls method `ping` on node `.broker/app` as its heart-beat. Is server does not receive client's ping for time longer than `idleWatchDogTimeOut` then server aborts TCP connection
+
 ## ls
 list node children
 
