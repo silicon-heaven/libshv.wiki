@@ -10,7 +10,7 @@ server: `<8:1u>i{2u:{"nonce":"2101306386"}}` or `{"id":1, "result":{"nonce":"210
 ## login
 client authorization to server when `hello` response is received
 
-client: `<id:2u, method:"login">i{params:{"login":{"password":"b4b7dac845a8eb2b90739a86bded9ce12ba8cf03", "user":"iot"}, "options":{"idleWatchDogTimeOut":60}, "type":"device"}}`
+client: `<id:2u, method:"login">i{params:{"login":{"password":"b4b7dac845a8eb2b90739a86bded9ce12ba8cf03", "user":"iot"}, "options":{"idleWatchDogTimeOut":60, "deviceId":"1454564sdfdse456465"}, "type":"device"}}`
 
 server: `<8:2u>i{2u:{"clientId":68384}}`
 
