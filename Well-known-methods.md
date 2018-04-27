@@ -10,7 +10,12 @@ server: `<8:1u>i{2u:{"nonce":"2101306386"}}` or `{"id":1, "result":{"nonce":"210
 ## login
 client authorization to server when `hello` response is received
 
-client: `<1:1, 8:2u, 10:"login">i{1u:{"login":{"password":"3d613ce0c3b59a36811e4acbad533ee771afa9f3", "user":"iot"}, "options":{"device":{"deviceId":"bfsview_test", "mountPoint":""}, "idleWatchDogTimeOut":180}, "type":"device"}}`
+login types:
+* PLAIN
+* SHA1 - password == SHA1(nonce + SHA1(password))
+* RSA-OAEP
+
+client: `<1:1, 8:2u, 10:"login">i{1u:{"login":{"password":"3d613ce0c3b59a36811e4acbad533ee771afa9f3", "user":"iot", "type":"SHA1"}, "options":{"device":{"deviceId":"bfsview_test", "mountPoint":""}, "idleWatchDogTimeOut":180}, "type":"device"}}`
 
 server: `<8:2u>i{2u:{"clientId":68384}}`
 
