@@ -2,4 +2,5 @@
 
 * [ChainPack RPC](ChainPack-RPC)
 * [Boards notes](Boards-notes)
+* [Cross compilation]
 
