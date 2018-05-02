@@ -17,4 +17,4 @@
 * call `configure` script in qt directory if you want to compile all the modules, call it in `qtbase` directory, if you want do buil just base Qt libraries
 * `make install` copies qt libraries to <sysroot>/<prefix> dir
 * modules libraries are not copied from modules subdirs without `make install`
-* out-of-sorce build is possible
+* out-of-source build is possible
