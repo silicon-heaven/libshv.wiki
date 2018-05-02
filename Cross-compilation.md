@@ -18,3 +18,5 @@
 * `make install` copies qt libraries to <sysroot>/<prefix> dir
 * modules libraries are not copied from modules subdirs without `make install`
 * out-of-source build is possible
+* call `./configure ... -skip <module-name>` to exclude faulty module from build see: http://doc.qt.io/qt-5/configure-options.html#excluding-qt-modules then `make` again 
+* all the checked out modules are build by default when qt is configured
