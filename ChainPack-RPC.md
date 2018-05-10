@@ -2,6 +2,7 @@
 
 * [Large data transfer](Large-data-transfer)
 * [Well known methods](Well-known-methods)
+* [Shv access controll](shv-access-controll)
 
 ## RpcValue
 Very similar to JSON/MessagePack, but each value can have meta information(s) attached. Meta info is of form of dictionary `int_key->RpcValue`, see `MetaIMap` type.
