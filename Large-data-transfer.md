@@ -14,6 +14,10 @@
 * when client1 receives RpcResponse with requestId from the create tunnel RPC call, then it considers response to be tunneled data
 * the same requestId is used by client2 for every chunk of data written to the tunnel
 
+### Tunneled data
+* All the tunneled data is transferred as RpcResponse with result set to list `[channel_no, payload]`
+* every different result is invalid, possibly can be used to close tunnel 
+
 ### Closing tunnel
 * WIP
 
