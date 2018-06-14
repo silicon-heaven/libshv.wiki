@@ -22,6 +22,8 @@ Sometimes it is convenient to create dedicated RPC connection for tunnel.
 
 ### Example session
 
+All the messages are logged as they went through shvbroker like `client7=>broker=>client8` or `client8=>broker=>client7`
+
 * client7 opens tunnel calling RPC method `runPtyCmd`
 * client8 resposes with `revRequestId == 3` stored in the RPC request result. Reverse caller ids is set to 8, since fake RpcRecponse used to write to tunnel should be sent to the client8
 ```
