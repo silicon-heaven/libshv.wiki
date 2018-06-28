@@ -22,7 +22,7 @@
 * WIP
 
 ### tunnels with dedicated connection
-Sometimes it is convenient to create dedicated RPC connection for tunnel.
+Sometimes it is convenient to create dedicated RPC connection for tunnel. See `shvrexec` application.
 
 ### Example session
 
