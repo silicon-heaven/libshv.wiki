@@ -10,8 +10,7 @@ make
 ```
 run openOCD
 ```sh
-cd ~/proj/openocd/openocd-code/tcl
-~/proj/openocd/build/src/openocd -f interface/stlink.cfg -f target/stm32f7x.cfg
+~/proj/openocd/build/src/openocd -s ~/proj/openocd/openocd-code/tcl -f interface/stlink.cfg -f target/stm32f7x.cfg
 ```
 connect to openOCD
 ```sh
