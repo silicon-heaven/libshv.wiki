@@ -1,6 +1,6 @@
 # STM32F746G-DISCO
 
-compile
+compile Nuttx
 ```sh
 cd /home/fanda/proj/nx/nuttx
 make distclean
