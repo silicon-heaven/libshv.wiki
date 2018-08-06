@@ -296,6 +296,7 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 
 **CPON extensions:**
 
+* String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `LF`, `0`. `\xNN` and `\uNNNN` sequences are supported. `\uNNNN` translation to Utf8 is not supported yet.
 * MetaIMap - `< .... >`, example `<3:42u, 4:"abc">`
 * IMap - `i{ .... }`, example `i{3:42u, 4:"abc"}`
 * Array - `a[ .... ]`, example `a[1,2,3,4,5]`, type of array is type of first element, all the elements should be of the same type, check is made by parser
