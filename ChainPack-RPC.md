@@ -246,8 +246,13 @@ example:
 i{1:"foo",2:"bar",333:15}
 10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
-##### MetaMap
-like IMap, but used for meta data storage
+##### MetaIMap
+like IMap, but used for meta data storage with `UInt` keys with own `NameSpaceId` if specified.
+
+##### MetaSMap
+like Map, but used for meta data storage with `String` keyswith own `NameSpaceName` if specified.
+
+Arbitrary mix of `MetaIMap` and `MetaSMap` can be prepended to `PackedValue`
 
 ### RpcValue with MetaData
 MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain UInt and String keys.
