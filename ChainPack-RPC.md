@@ -31,7 +31,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 136 88 10001000 List
 137 89 10001001 Map
 138 8a 10001010 IMap
-139 8b 10001011 MetaIMap
+139 8b 10001011 MetaMap
 140 8c 10001100 Decimal
 192 c0 11000000 Null_Array
 193 c1 11000001 UInt_Array
@@ -44,7 +44,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 200 c8 11001000 List_Array
 201 c9 11001001 Map_Array
 202 ca 11001010 IMap_Array
-203 cb 11001011 MetaIMap_Array
+203 cb 11001011 MetaMap_Array
 204 cc 11001100 Decimal_Array
 253 fd 11111101 FALSE
 254 fe 11111110 TRUE
@@ -246,13 +246,9 @@ example:
 i{1:"foo",2:"bar",333:15}
 10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
-##### MetaIMap
-like IMap, but used for meta data storage with `UInt` keys with own `NameSpaceId` if specified.
+##### MetaMap
+Like `IMap` but can have also `String` keys. `String~ key is prepended by `0xFE` byte. We don't expect more than 17 bytes long uint keys, so `0xFE` can be used as string key prefix
 
-##### MetaSMap
-like Map, but used for meta data storage with `String` keyswith own `NameSpaceName` if specified.
-
-Arbitrary mix of `MetaIMap` and `MetaSMap` can be prepended to `PackedValue`
 
 ### RpcValue with MetaData
 MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain UInt and String keys.
