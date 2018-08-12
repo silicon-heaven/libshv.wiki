@@ -80,7 +80,7 @@ LSB is less significant byte
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> for future (number of bytes will be specified in next byte)
+                    n == 14 -> NO_UINT
                     n == 15 -> not used because it is TERM type
 ```
 example:
@@ -118,7 +118,7 @@ s is sign bit
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> for future (number of bytes will be specified in next byte)
+                    n == 14 -> NO_INT
                     n == 15 -> not used because it is TERM type
 ```
 example:
