@@ -12,13 +12,13 @@ There are more types than JSON offers, like TimeStamp or Blob
 ### PackedValue
 ```
 +----------+------------+
-| TypeInfo | PackedData |
+| PackingSchema | PackedData |
 +----------+------------+
 ```
-* **TypeInfo** - uint8_t
-* **PackedData** - binary blob of arbitrary length interpreted according to TypeInfo
+* `PackingSchema` - uint8_t
+* **PackedData** - binary blob of arbitrary length interpreted according to `PackingSchema`
 
-#### TypeInfo
+#### PackingSchema
 ```
 128 80 10000000 Null
 129 81 10000001 UInt
@@ -51,10 +51,10 @@ There are more types than JSON offers, like TimeStamp or Blob
 255 ff 11111111 TERM
 ```
 #### Arrays
-When `ARRAY_FLAG` (bit 6) is set in TypeInfo, than an array of this type is packed. 
+When `ARRAY_FLAG` (bit 6) is set in `PackingSchema`, than an array of this type is packed. 
 ```
 +----------+-------------+--------+-----+--------+
-| TypeInfo | UInt length | data_1 | ... | data_n |
+| PackingSchema | UInt length | data_1 | ... | data_n |
 +----------+-------------+--------+-----+--------+
 example: Int[] = a{1,2,3}:  11000111|00000011|00000010|00000100|00000110
 ```
@@ -62,13 +62,13 @@ example: Int[] = a{1,2,3}:  11000111|00000011|00000010|00000100|00000110
 ##### TERM
 Special type. Terminates packed List and Map elements
 ##### FALSE
-No packed data after *TypeInfo*. Optimization type, Used to save 1 byte when bool value is packed 
+No packed data after *PackingSchema*. Optimization type, Used to save 1 byte when bool value is packed 
 ##### TRUE
-No packed data after *TypeInfo*. Optimization type, Used to save 1 byte when bool value is packed 
+No packed data after *PackingSchema*. Optimization type, Used to save 1 byte when bool value is packed 
 ##### Null
-No packed data after *TypeInfo*. 
+No packed data after *PackingSchema*. 
 ##### UInt
-Values 0-63 are packed directly in TypeInfo to save one byte.
+Values 0-63 are packed directly in `PackingSchema` to save one byte.
 
 LSB is less significant byte
 ```
@@ -102,7 +102,7 @@ example:
 4503599627370496u 0x10000000000000 ... len:  9  dump:  10000001|11110011|00010000|00000000|00000000|00000000|00000000|00000000|00000000
 ```
 ##### Int
-Values 0-63 are packed directly in TypeInfo like `64+n` to save one byte.
+Values 0-63 are packed directly in `PackingSchema` like `64+n` to save one byte.
 
 Signed int is stored in the same way as the unsigned one, the only difference is that the sign bit is stored at possition marked by `s`
 
