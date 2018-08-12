@@ -11,9 +11,9 @@ There are more types than JSON offers, like TimeStamp or Blob
 
 ### PackedValue
 ```
-+----------+------------+
++---------------+------------+
 | PackingSchema | PackedData |
-+----------+------------+
++---------------+------------+
 ```
 * `PackingSchema` - uint8_t
 * **PackedData** - binary blob of arbitrary length interpreted according to `PackingSchema`
@@ -53,9 +53,9 @@ There are more types than JSON offers, like TimeStamp or Blob
 #### Arrays
 When `ARRAY_FLAG` (bit 6) is set in `PackingSchema`, than an array of this type is packed. 
 ```
-+----------+-------------+--------+-----+--------+
++---------------+-------------+--------+-----+--------+
 | PackingSchema | UInt length | data_1 | ... | data_n |
-+----------+-------------+--------+-----+--------+
++---------------+-------------+--------+-----+--------+
 example: Int[] = a{1,2,3}:  11000111|00000011|00000010|00000100|00000110
 ```
 
