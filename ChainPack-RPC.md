@@ -150,11 +150,11 @@ example:
 -262144 ... len:  4  dump:  10000010|11010100|00000000|00000000
 ```
 ##### Double 
-64 bit blob, because this layout depends on system endianing, this packing scheme is *DEPRICATED* and will be either changed in future or replaced by something different.
+64 bit blob, because this layout depends on system endianness, the *LITTLE ENDIAN* is used.
 example:
 ```
-0.0:       10001000|00000000|00000000|00000000|00000000|00000000|00000000|00000000|00000000
--40000.0:  10001000|00000000|00000000|00000000|00000000|00000000|10001000|11100011|11000000
+0.0:       
+-40000.0:  
 ```
 ##### Decimal
 ```
