@@ -25,7 +25,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 130 82 10000010 Int
 131 83 10000011 Double
 132 84 10000100 Bool
-133 85 10000101 Blob
+133 85 10000101 Blob DEPRECATED
 134 86 10000110 String
 135 87 10000111 DateTime
 136 88 10001000 List
@@ -278,9 +278,7 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 * String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `CR`, `LF`, `0`. Supported escape sequences are `\0`, `\b`, `\r`, `\n`, `\t`. Octal, hexadecimal and unicode `\xHH` and `\uHHHH` sequences are not supported yet.
 * MetaMap - arbitrary number of `< key: val , ...  >` meta maps, with UInt or String keys, kyes cannot be intermixed, example `<3:42, 4:"abc">`<"foo":2, "bar":"baz">``
 * IMap - `i{ .... }`, example `i{3:42u, 4:"abc"}`
-* Array - `aN[ .... ]`, where N is array size. Example `a5[1,2,3,4,5]`, type of array is type of first element, all the elements should be of the same type, check is made by parser. Array size can be deduced by parser, but we need to know this at the beginning if we want to convert Cpon array to ChainPack without memory allocation, see ccp2cp.
 * UInt - u suffix, example `123u` is `UInt(123)`
 * Decimal - n suffix, example `123.45n` is `Decimal(12345, 2)`
-* Blob - x prefix, example `x"<HEX coded data>"` is `Blob(<HEX coded data>)`
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
  
