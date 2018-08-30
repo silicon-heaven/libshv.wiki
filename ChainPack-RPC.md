@@ -33,32 +33,10 @@ There are more types than JSON offers, like TimeStamp or Blob
 138 8a 10001010 IMap
 139 8b 10001011 MetaMap
 140 8c 10001100 Decimal
-192 c0 11000000 Null_Array
-193 c1 11000001 UInt_Array
-194 c2 11000010 Int_Array
-195 c3 11000011 Double_Array
-196 c4 11000100 Bool_Array
-197 c5 11000101 Blob_Array
-198 c6 11000110 String_Array
-199 c7 11000111 DateTime_Array
-200 c8 11001000 List_Array
-201 c9 11001001 Map_Array
-202 ca 11001010 IMap_Array
-203 cb 11001011 MetaMap_Array
-204 cc 11001100 Decimal_Array
 253 fd 11111101 FALSE
 254 fe 11111110 TRUE
 255 ff 11111111 TERM
 ```
-#### Arrays
-When `ARRAY_FLAG` (bit 6) is set in `PackingSchema`, than an array of this type is packed. 
-```
-+---------------+-------------+--------+-----+--------+
-| PackingSchema | UInt length | data_1 | ... | data_n |
-+---------------+-------------+--------+-----+--------+
-example: Int[] = a{1,2,3}:  11000111|00000011|00000010|00000100|00000110
-```
-
 ##### TERM
 Special type. Terminates packed List and Map elements
 ##### FALSE
