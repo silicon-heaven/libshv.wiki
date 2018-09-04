@@ -26,7 +26,7 @@ minicom -D /dev/ttyACM0
 ```
 or
 ```sh
-tio /dev/ttyUSB0 
+tio /dev/ttyACM0 
 ```
 Run frame buffer test in `nsh`
 ```sh
