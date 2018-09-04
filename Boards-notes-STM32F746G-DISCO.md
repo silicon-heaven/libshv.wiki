@@ -24,6 +24,10 @@ connect to serial console (press ENTER twice to show prompt)
 ```sh
 minicom -D /dev/ttyACM0 
 ```
+or
+```sh
+tio /dev/ttyUSB0 
+```
 Run frame buffer test in `nsh`
 ```sh
 nsh> fb
