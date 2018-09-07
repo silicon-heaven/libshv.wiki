@@ -25,14 +25,16 @@ There are more types than JSON offers, like TimeStamp or Blob
 130 82 10000010 Int
 131 83 10000011 Double
 132 84 10000100 Bool
-133 85 10000101 Blob DEPRECATED
+133 85 10000101 Blob_depr
 134 86 10000110 String
-135 87 10000111 DateTime
+135 87 10000111 DateTimeEpoch_depr
 136 88 10001000 List
 137 89 10001001 Map
 138 8a 10001010 IMap
 139 8b 10001011 MetaMap
 140 8c 10001100 Decimal
+141 8d 10001101 DateTime
+142 8e 10001110 CString
 253 fd 11111101 FALSE
 254 fe 11111110 TRUE
 255 ff 11111111 TERM
@@ -148,7 +150,7 @@ mant: 123456789, prec:  2, number: 1234567.89n  10001100|01110001|00000111|01011
 ```
 ##### Bool
 one byte, 0 - false, 1 - true
-##### Blob
+##### String
 ```
 +-------------+---------+
 | UInt length | data    |
@@ -156,8 +158,6 @@ one byte, 0 - false, 1 - true
 example:
 x"fpowf\u0000sapofkpsaokfsa":  10001010|00010100|01100110|01110000|01101111|01110111|01100110|00000000|01110011|01100001|01110000|01101111|01100110|01101011|01110000|01110011|01100001|01101111|01101011|01100110|01110011|01100001
 ```
-##### String
-like Blob
 
 ##### DateTime
 ```
@@ -206,9 +206,9 @@ example:
 ```
 ##### Map
 ```
-+------------+------------+-----+------------+------------+------+
-| Blob key_1 | RpcValue_1 | ... | Blob key_n | RpcValue_n | TERM |
-+------------+------------+-----+------------+------------+------+
++--------------+------------+-----+--------------+------------+------+
+| String key_1 | RpcValue_1 | ... | String key_n | RpcValue_n | TERM |
++--------------+------------+-----+--------------+------------+------+
 example:
 {"bar":2,"baz":3,"foo":1}
 10001101|00000011|01100010|01100001|01110010|01000010|00000011|01100010|01100001|01111010|01000011|00000011|01100110|01101111|01101111|01000001|11111111
@@ -217,19 +217,18 @@ example:
 ```
 ##### IMap
 ```
-+------------+------------+-----+------------+------------+------+
-| UInt key_1 | RpcValue_1 | ... | UInt key_n | RpcValue_n | TERM |
-+------------+------------+-----+------------+------------+------+
++-----------+------------+-----+-----------+------------+------+
+| Int key_1 | RpcValue_1 | ... | Int key_n | RpcValue_n | TERM |
++-----------+------------+-----+-----------+------------+------+
 example:
 i{1:"foo",2:"bar",333:15}
 10001110|00000001|10001010|00000011|01100110|01101111|01101111|00000010|10001010|00000011|01100010|01100001|01110010|10000001|01001101|01001111|11111111
 ```
 ##### MetaMap
-Like `IMap` but can have also `String` keys. `String~ key is prepended by `0xFE` byte. We don't expect more than 17 bytes long uint keys, so `0xFE` can be used as string key prefix
-
+Like `IMap` but can have also `String` keys. 
 
 ### RpcValue with MetaData
-MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain UInt and String keys.
+MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain Int and String keys.
 
 example:
 ```
@@ -268,7 +267,7 @@ JSON `{"compact":true,"schema":0}` 27 bytes
 
 MessagePack 18 bytes
 
-ChainPack `|Map|2|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|` 19 bytes
+ChainPack `|Map|String|7|'c'|'o'|'m'|'p'|'a'|'c'|'t'|True|String|6|'s'|'c'|'h'|'e'|'m'|'a'|TinyUInt(0)|TERM|` 21 bytes
 
 ## CPON ChainPack Object Notation
 Superset of JSON, same as JSON for types Map, List, String, int, double
@@ -276,8 +275,8 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 **CPON extensions:**
 
 * String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `CR`, `LF`, `0`. Supported escape sequences are `\0`, `\b`, `\r`, `\n`, `\t`. Octal, hexadecimal and unicode `\xHH` and `\uHHHH` sequences are not supported yet.
-* MetaMap - arbitrary number of `< key: val , ...  >` meta maps, with UInt or String keys, kyes cannot be intermixed, example `<3:42, 4:"abc">`<"foo":2, "bar":"baz">``
-* IMap - `i{ .... }`, example `i{3:42u, 4:"abc"}`
+* MetaMap - `< key: val , ...  >` with Int or String keys
+* IMap - `i{ key: val , ... }`, example `i{3:42u, 4:"abc"}`
 * UInt - u suffix, example `123u` is `UInt(123)`
 * Decimal - n suffix, example `123.45n` is `Decimal(12345, 2)`
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
