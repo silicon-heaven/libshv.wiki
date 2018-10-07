@@ -32,7 +32,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 137 89 10001001 Map
 138 8a 10001010 IMap
 139 8b 10001011 MetaMap
-140 8c 10001100 Decimal
+140 8c 10001100 Exponential
 141 8d 10001101 DateTime
 142 8e 10001110 CString
 253 fd 11111101 FALSE
@@ -136,13 +136,13 @@ example:
 0.0:       
 -40000.0:  
 ```
-##### Decimal
+##### Exponential
 ```
 +-------------+---------------+
 | Int mantisa | Int exponent  |
 +-------------+---------------+
 ```
-Exponential number with exponent of base `10`. Base `2` might be used in future for type `BinaryExp`
+Exponential number with exponent of base `10`. Base `2` might be used in future for type `Exponential2`
 
 value = mantisa * (base ^ exponent)
 
