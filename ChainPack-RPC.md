@@ -23,7 +23,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 128 80 10000000 Null
 129 81 10000001 UInt
 130 82 10000010 Int
-131 83 10000011 Double
+131 83 10000011 Double_depr
 132 84 10000100 Bool
 133 85 10000101 Blob_depr
 134 86 10000110 String
@@ -32,11 +32,12 @@ There are more types than JSON offers, like TimeStamp or Blob
 137 89 10001001 Map
 138 8a 10001010 IMap
 139 8b 10001011 MetaMap
-140 8c 10001100 Decimal
+140 8c 10001100 Exponential_10
 141 8d 10001101 DateTime
 142 8e 10001110 CString
+143 8f 10001100 Exponential_2
 253 fd 11111101 FALSE
-254 fe 11111110 TRUE
+254 fe 11111110 TRUE / NOT_INT
 255 ff 11111111 TERM
 ```
 ##### TERM
@@ -60,7 +61,7 @@ LSB is less significant byte
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> NO_INT
+                    n == 14 -> NOT_INT
                     n == 15 -> not used because it is TERM type
 ```
 example:
@@ -98,7 +99,7 @@ s is sign bit
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> NO_INT
+                    n == 14 -> NOT_INT
                     n == 15 -> not used because it is TERM type
 ```
 example:
@@ -129,25 +130,38 @@ example:
  -16384 ... len:  4  dump:  10000010|11010000|01000000|00000000
 -262144 ... len:  4  dump:  10000010|11010100|00000000|00000000
 ```
-##### Double 
+##### Double_depr 
 64 bit blob, because this layout depends on system endianness, the *LITTLE ENDIAN* is used.
 example:
 ```
 0.0:       
 -40000.0:  
 ```
-##### Decimal
+##### Eponential_10, Exponential_2
 ```
 +-------------+---------------+
-| Int mantisa | Int precision |
+| Int mantisa | Int exponent  |
 +-------------+---------------+
-example:
-mant: 123456789, prec: -2, number: 12345678900n 10001100|01110001|00000111|01011011|11001101|00010101|10000010
-mant: 123456789, prec: -1, number: 1234567890n  10001100|01110001|00000111|01011011|11001101|00010101|10000001
-mant: 123456789, prec:  0, number: 123456789n   10001100|01110001|00000111|01011011|11001101|00010101|00000000
-mant: 123456789, prec:  1, number: 12345678.9n  10001100|01110001|00000111|01011011|11001101|00010101|00000001
-mant: 123456789, prec:  2, number: 1234567.89n  10001100|01110001|00000111|01011011|11001101|00010101|00000010
 ```
+Exponential number with exponent base `10` or `2`
+
+value = mantisa * (base ^ exponent)
+
+both `mantisa` and `exponent` can have value of `TERM` to encode special values
+```
++---------+-----------+--------+
+| mantisa | exponent  | value  |
++=========+===========+========+
+| int     | int       | value  |
++---------+-----------+--------+
+| int     | TERM      | +/-INF |
++---------+-----------+--------+
+| TERM    | int       | qNaN   |
++---------+-----------+--------+
+| TERM    | TERM      | sNaN   |
++---------+-----------+--------+
+```
+
 ##### Bool
 one byte, 0 - false, 1 - true
 ##### String
@@ -278,6 +292,6 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 * MetaMap - `< key: val , ...  >` with Int or String keys
 * IMap - `i{ key: val , ... }`, example `i{3:42u, 4:"abc"}`
 * UInt - u suffix, example `123u` is `UInt(123)`
-* Decimal - n suffix, example `123.45n` is `Decimal(12345, 2)`
+* Exponential - floating point numbers with decimal point `.`, example: `123.45`, `12345e-2` 
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
  
