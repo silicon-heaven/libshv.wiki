@@ -32,7 +32,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 137 89 10001001 Map
 138 8a 10001010 IMap
 139 8b 10001011 MetaMap
-140 8c 10001100 Exponential
+140 8c 10001100 Decimal
 141 8d 10001101 DateTime
 142 8e 10001110 CString
 253 fd 11111101 FALSE
@@ -136,13 +136,13 @@ example:
 0.0:       
 -40000.0:  
 ```
-##### Exponential
+##### Decimal
 ```
 +-------------+---------------+
 | Int mantisa | Int exponent  |
 +-------------+---------------+
 ```
-Exponential number with exponent of base `10`. Base `2` might be used in future for type `Exponential2`
+Exponential number with exponent of base `10`. Base `2` might be used in future for type `BinaryExp`
 
 value = mantisa * (base ^ exponent)
 
@@ -155,6 +155,8 @@ both `mantisa` and `exponent` can have value of `TERM` to encode special values
 * `mantisa == 2` - `sNaN`
 
 `mantisa` == `TERM` : RESERVED
+
+`INF` and `NaN` is not supported yet
 
 ##### Bool
 one byte, 0 - false, 1 - true
@@ -286,7 +288,7 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 * MetaMap - `< key: val , ...  >` with Int or String keys
 * IMap - `i{ key: val , ... }`, example `i{3:42u, 4:"abc"}`
 * UInt - u suffix, example `123u` is `UInt(123)`
-* Exponential - floating point numbers with decimal point `.`, example: `123.45`, `12345e-2` 
-* Exponential2 - floating point numbers with exponent of base `2`, example: `5b3` == `40` 
+* Decimal - floating point numbers with decimal point `.`, example: `123.45`, `12345e-2` 
+* BinaryExp (not implemented yet) - floating point numbers with exponent of base `2`, example: `5b3` == `40` 
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
  
