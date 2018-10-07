@@ -287,5 +287,6 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 * IMap - `i{ key: val , ... }`, example `i{3:42u, 4:"abc"}`
 * UInt - u suffix, example `123u` is `UInt(123)`
 * Exponential - floating point numbers with decimal point `.`, example: `123.45`, `12345e-2` 
+* Exponential2 - floating point numbers with exponent of base `2`, example: `5b3` == `40` 
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
  
