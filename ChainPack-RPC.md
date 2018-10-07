@@ -37,7 +37,7 @@ There are more types than JSON offers, like TimeStamp or Blob
 142 8e 10001110 CString
 143 8f 10001100 Exponential_2
 253 fd 11111101 FALSE
-254 fe 11111110 TRUE / NOT_INT
+254 fe 11111110 TRUE
 255 ff 11111111 TERM
 ```
 ##### TERM
@@ -61,7 +61,7 @@ LSB is less significant byte
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> NOT_INT
+                    n == 14 -> RESERVED
                     n == 15 -> not used because it is TERM type
 ```
 example:
@@ -99,7 +99,7 @@ s is sign bit
                     n ==  0 ->  4 bytes number (32 bit number)
                     n ==  1 ->  5 bytes number
                     n == 13 -> 17 bytes number
-                    n == 14 -> NOT_INT
+                    n == 14 -> RESERVED
                     n == 15 -> not used because it is TERM type
 ```
 example:
