@@ -63,8 +63,8 @@ example: `<T:RpcMessage, id:4u, shvPath:".broker/app", method:"subscribe">i{para
 
 subscribes all notifications
 
-## unsubscribeNtf
-`unsubscribeNtf({"method":"received-notify-method", "path":"received-notify-path"})`
+## rejectNtf
+`rejectNtf({"method":"received-notify-method", "path":"received-notify-path"})`
 
 un-subscribe unexpected notification. When client receive unexpected notification, it can call this method to get rid of it. Broker returns `true` or `false` if some subscription matching `path` and `method` of unwanted notification was found and deleted or not.
 
