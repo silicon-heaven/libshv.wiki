@@ -39,8 +39,8 @@ list node methods
 
 `dir()` or `dir(method_name_pattern)` or `dir([method_pattern, attributes])`
 
-* method_name_pattern: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method or discover if method with `method_name` exists
-* attributes: bitfield of method attribute values to return. Currently supported attributes:
+* `method_name_pattern`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method or discover if method with `method_name` exists
+* `attributes`: bitfield of method attribute values to return. Currently supported attributes:
   1. `Signature` = 1 << 0
   1. `IsSignal` = 1 << 1 
 
