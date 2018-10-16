@@ -1,7 +1,8 @@
 # ChainPack RPC
 
-* [Large data transfer](Large-data-transfer)
 * [Well known methods](Well-known-methods)
+* [Unified SHV log format](unified-shv-log-format)
+* [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
 
 ## RpcValue
