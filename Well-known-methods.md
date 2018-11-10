@@ -15,9 +15,9 @@ login types:
 * SHA1 - password == HEX(SHA1(nonce + HEX(SHA1(password))))
 * RSA-OAEP
 
-client: `<1:1, 8:2u, 10:"login">i{1u:{"login":{"password":"3d613ce0c3b59a36811e4acbad533ee771afa9f3", "user":"iot", "type":"SHA1"}, "options":{"device":{"deviceId":"bfsview_test", "mountPoint":""}, "idleWatchDogTimeOut":180}, "type":"device"}}`
+client: `<1:1, 8:2, 10:"login">i{1:{"login":{"password":"3d613ce0c3b59a36811e4acbad533ee771afa9f3", "user":"iot", "type":"SHA1"}, "options":{"device":{"deviceId":"bfsview_test", "mountPoint":""}, "idleWatchDogTimeOut":180}}}`
 
-server: `<8:2u>i{2u:{"clientId":68384}}`
+server: `<8:2>i{2:{"clientId":68384}}`
 
 ## ping
 
