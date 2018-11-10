@@ -3,9 +3,9 @@
 ## hello
 client starts handshake with server when TCP connection is established
 
-client: `<id:1, method:"hello">i{}` or `{"id":1, "method":"hello"}`
+client ChainPack connection: `<id:1, method:"hello">i{}` or JSON connection: `{"id":1, "method":"hello"}`
 
-server: `<8:1>i{2:{"nonce":"2101306386"}}` or `{"id":1, "result":{"nonce":"2101306386"}}`
+server ChainPack connection: `<8:1>i{2:{"nonce":"2101306386"}}` or JSON connection: `{"id":1, "result":{"nonce":"2101306386"}}`
 
 ## login
 client authorization to server when `hello` response is received
