@@ -3,9 +3,9 @@
 ## hello
 client starts handshake with server when TCP connection is established
 
-client: `<id:1u, method:"hello">i{}` or `{"id":1, "method":"hello"}`
+client: `<id:1, method:"hello">i{}` or `{"id":1, "method":"hello"}`
 
-server: `<8:1u>i{2u:{"nonce":"2101306386"}}` or `{"id":1, "result":{"nonce":"2101306386"}}`
+server: `<8:1>i{2:{"nonce":"2101306386"}}` or `{"id":1, "result":{"nonce":"2101306386"}}`
 
 ## login
 client authorization to server when `hello` response is received
