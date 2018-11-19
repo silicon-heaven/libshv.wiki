@@ -44,6 +44,7 @@ Example:
 		{"name": "path"},
 		{"name": "value"},
 	],
+	"typeInfo": {
 	"types" {
 		"Status": {
 			"type": "BitField",
@@ -98,7 +99,118 @@ Example:
 			"type": "VTKEventData",
 			"description":"VTK event data"
 		},
+	"types" {
+		"Status": {
+			"type": "BitField",
+			"fields": [
+				{"name": "PosOff", "value": 0}, 
+				{"name": "PosOn", "value": 1}, 
+				{"name": "PosMiddle", "value": 2}, 
+				{"name": "PosError", "value": 3}, 
+				{"name": "BatteryLow", "value": 4}, 
+				{"name": "BatteryHigh", "value": 5}, 
+				{"name": "DoorOpenCabinet", "value": 6}, 
+				{"name": "DoorOpenMotor", "value": 7}, 
+				{"name": "ModeAuto", "value": 8}, 
+				{"name": "ModeRemote", "value": 9}, 
+				{"name": "ModeService", "value": 10}, 
+				{"name": "MainSwitch", "value": 11},
+			],
+			"description":"status of something"
+		},	
+		"VehicleDir": {
+			"type": "Enum",
+			"fields": [
+				{"name": "Left", "value": 0},
+				{"name": "Right", "value": 1},
+			]
+		},
+		"VTKEventData":{
+			"type": "IMap",
+			"fields": [
+				{
+					"name": "vehicleDir", 
+					"value": 1,
+					"type": "VehicleDir",
+				},
+				{
+					"name": "VehicleID", 
+					"value": 2,
+					"type": "Int",
+					"description":"Tram number"
+				},
+			],
+			"description":"VTK event data"
+		},
 	},
+	"pathInfo":{
+		"status": {"type": "Status"},
+		"tramInfo1":{
+			"type": "VTKEventData",
+			"description":"VTK event data"
+		},
+		"tramInfo2":{
+			"type": "VTKEventData",
+			"description":"VTK event data"
+		},
+		"types" {
+			"Status": {
+				"type": "BitField",
+				"fields": [
+					{"name": "PosOff", "value": 0}, 
+					{"name": "PosOn", "value": 1}, 
+					{"name": "PosMiddle", "value": 2}, 
+					{"name": "PosError", "value": 3}, 
+					{"name": "BatteryLow", "value": 4}, 
+					{"name": "BatteryHigh", "value": 5}, 
+					{"name": "DoorOpenCabinet", "value": 6}, 
+					{"name": "DoorOpenMotor", "value": 7}, 
+					{"name": "ModeAuto", "value": 8}, 
+					{"name": "ModeRemote", "value": 9}, 
+					{"name": "ModeService", "value": 10}, 
+					{"name": "MainSwitch", "value": 11},
+				],
+				"description":"status of something"
+			},	
+			"VehicleDir": {
+				"type": "Enum",
+				"fields": [
+					{"name": "Left", "value": 0},
+					{"name": "Right", "value": 1},
+				]
+			},
+			"VTKEventData":{
+				"type": "IMap",
+				"fields": [
+					{
+						"name": "vehicleDir", 
+						"value": 1,
+						"type": "VehicleDir",
+					},
+					{
+						"name": "VehicleID", 
+						"value": 2,
+						"type": "Int",
+						"description":"Tram number"
+					},
+				],
+				"description":"VTK event data"
+			},
+		},
+		"paths":{
+			"status": {"type": "Status"},
+			"tramInfo1":{
+				"type": "VTKEventData",
+				"description":"VTK event data"
+			},
+			"tramInfo2":{
+				"type": "VTKEventData",
+				"description":"VTK event data"
+			},
+		},
+	},
+	},
+	}
 	"logVersion":1,
 	"tsFrom":d"2018-01-01T12:00:00",
 	"tsTo":d""
