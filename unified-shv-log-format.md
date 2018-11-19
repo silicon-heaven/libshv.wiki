@@ -36,6 +36,13 @@ Example:
 ```
 <
 	"dateTime":d"1970-01-11T18:51:47.232Z",
+	"logVersion":1,
+	"params":{
+		"headerOptions":15u,    
+		"maxRecordCount":1000,    
+		"since":d"2018-10-01T10:20:30Z",
+		"withSnapshot":false
+	},
 	"device":{
 		"id":"DS:1"
 	},
