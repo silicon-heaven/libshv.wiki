@@ -45,7 +45,7 @@ Example:
 		{"name": "value"},
 	],
 	"typeInfo": {
-	"types" {
+		"types" {
 		"Status": {
 			"type": "BitField",
 			"fields": [
