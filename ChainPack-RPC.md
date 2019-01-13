@@ -183,7 +183,9 @@ bit 1: has not msec part flag
 
 note:
 
-Current libshv implementation stores datetime msecs in `signed 57 bit int`. This covers dates from year `-2282913` to `2284931`
+Current libshv implementation stores datetime msecs in:
+* `signed 55 bit int` with TZ. This covers dates from year `-571232` to `571232`
+* `signed 62 bit int` without TZ. This covers dates from year `-73117802` to `73117802`
 
 example:
 ```
