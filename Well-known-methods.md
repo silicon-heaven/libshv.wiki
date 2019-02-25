@@ -72,12 +72,6 @@ subscribes all `foo` notifications
 `method` cannot be empty, to enable `rejectNotSubscribed` implementation. With wild-card in `method` the most specific subscription cannot be always determined.
 
 Privileged user can still create subscription with empty method to grab all the notification for debug purposes. `rejectNotSubscribed` might not work as expected in such a case. 
-## rejectNotSubscribed
-`rejectNotSubscribed({"method":"received-notify-method", "path":"received-notify-path"})`
-
-un-subscribe unexpected notification. When client receive unexpected notification, it can call this method to get rid of it. Broker returns `true` or `false` if some subscription matching `path` and `method` of unwanted notification was found and deleted or not.
-
-If more subscriptions are found, the one with wild-carded `method` will be removed first. This way the "debug subscriptions" will be removed first, what is correct, because they are not needed for proper system function.
 
 ## unsubscribe
 unsubscribe notifications for subdir and method, must be called on shv path `.broker/app`
@@ -91,6 +85,13 @@ unsubscribes all notifications with method `chng` on all subdirs of `test` broke
 Returns:
 * `True` if subscribe record is found and deleted
 * `False` otherwise
+
+## rejectNotSubscribed
+`rejectNotSubscribed({"method":"received-notify-method", "path":"received-notify-path"})`
+
+un-subscribe unexpected notification. When client receive unexpected notification, it can call this method to get rid of it. Broker returns `true` or `false` if some subscription matching `path` and `method` of unwanted notification was found and deleted or not.
+
+If more subscriptions are found, the one with wild-carded `method` will be removed first. This way the "debug subscriptions" will be removed first, what is correct, because they are not needed for proper system function.
 
 ## chng
 node value changed notification, cannot be called explicitly
