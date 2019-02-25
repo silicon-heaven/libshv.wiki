@@ -79,6 +79,18 @@ un-subscribe unexpected notification. When client receive unexpected notificatio
 
 If more subscriptions are found, the one with wild-carded `method` will be removed first. This way the "debug subscriptions" will be removed first, what is correct, because they are not needed for proper system function.
 
+## unsubscribe
+unsubscribe notifications for subdir and method, must be called on shv path `.broker/app`
+
+example: `<T:RpcMessage, id:4u, shvPath:".broker/app", method:"unsubscribe">i{params:{"method":"chng", "path":"test"}}`
+
+unsubscribes all notifications with method `chng` on all subdirs of `test` broker directory
+
+`shv_path` and `method` must exactly match parameters of one of previous `subscribe` call. 
+
+Retunrs:
+* `True` if subscribe record is found and deleted
+* `False` otherwise
 
 ## chng
 node value changed notification, cannot be called explicitly
