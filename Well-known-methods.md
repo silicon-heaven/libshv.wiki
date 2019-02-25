@@ -88,7 +88,7 @@ unsubscribes all notifications with method `chng` on all subdirs of `test` broke
 
 `shv_path` and `method` must exactly match parameters of one of previous `subscribe` call. 
 
-Retunrs:
+Returns:
 * `True` if subscribe record is found and deleted
 * `False` otherwise
 
