@@ -14,11 +14,11 @@ example:
 
 get history from first slave broker on shv path, which provides `history` service
 ```
-`history:/shv/path/provided/node`
+history:/shv/path/provided/node
 ```
 
 ### Find provider in ascendant master broker
-`:provider/shv/path/provided/node` or `:provider/.`
+:provider/shv/path/provided/node` or `:provider/.
 
 example:
 
