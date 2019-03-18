@@ -1,6 +1,6 @@
 # Large data transfer, streaming, rsh, tunneling
 
-## Tunneling?
+## Tunneling
 ### Tunnel creation
 1. client1 should call RPC method like `tunnel` or something on remote client2 node, return value will be new tunnel handle. There is no special name for the method, every method which sends `revCallerIds` in response meta data and `revRequestId` inr result is considered to be tunnel creator
 
