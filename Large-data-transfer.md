@@ -1,6 +1,26 @@
 # Large data transfer, streaming, rsh, tunneling
 
 ## Tunneling
+
+```
+ ==> client id: 10 protocol_type: 1 ChainPack <T:RpcMessage,id:2>i{result:{"clientId":10}}
+ <== client id: 10 protocol_type: 1 ChainPack <T:RpcMessage,id:3,shvPath:"test/agent",method:"launchRexec">i{params:{"method":"runPtyCmd","params":["/bin/bash",123,34]}}
+ ==> client id: 1 protocol_type: 1 ChainPack <T:RpcMessage,id:3,shvPath:"",method:"launchRexec",cid:10,protocol:1u,grant:"rd">i{params:{"method":"runPtyCmd","params":["/bin/bash",123,34]}}
+ <== client id: 1 protocol_type: 1 ChainPack <T:RpcMessage,id:3,cid:10,rcid:null,tctl:<T:TunnelCtl>i{State:1}>i{}
+ ==> client id: 1 protocol_type: 1 ChainPack <T:RpcMessage,id:3,tctl:<T:TunnelCtl>i{State:2,Host:"10.0.3.93",Port:3755,Secret:"ca39f22f89a37d6329533e21ccafa5ed49fe09a1",CallerIds:10}>i{}
+ <== client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:1,method:"hello">i{}
+ ==> client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:1>i{result:{"nonce":"533496729"}}
+ <== client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:2,method:"login">i{params:{"login":{"password":"8066bdcd076396f81cdfe3420e0ca13e1f6aebf8","type":"SHA1","user":""},"options":{"idleWatchDogTimeOut":0,"tunnel":{"secret":"ca39f22f89a37d6329533e21ccafa5ed49fe09a1"}}}}
+ ==> client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:2>i{result:{"clientId":11}}
+ <== client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:3,cid:10,rcid:null,tctl:<T:TunnelCtl>i{State:3,Host:"10.0.3.93",Port:3755,Secret:"ca39f22f89a37d6329533e21ccafa5ed49fe09a1",RequestId:3,CallerIds:10}>i{}
+ ==> client id: 10 protocol_type: 1 ChainPack <T:RpcMessage,id:3,protocol:1u,rcid:11,tctl:<T:TunnelCtl>i{State:3,Host:"10.0.3.93",Port:3755,Secret:"ca39f22f89a37d6329533e21ccafa5ed49fe09a1",RequestId:3,CallerIds:10}>i{}
+ <== client id: 10 protocol_type: 1 ChainPack <T:RpcMessage,id:3,cid:11,rcid:null,tctl:<T:TunnelCtl>i{State:4}>i{}
+ ==> client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:3,protocol:1u,rcid:10,tctl:<T:TunnelCtl>i{State:4}>i{}
+ <== client id: 11 protocol_type: 1 ChainPack <T:RpcMessage,id:3,cid:10>i{result:[1,"fanda@tecka:~/proj/_build/shv/bin$ "]}
+ ==> client id: 10 protocol_type: 1 ChainPack <T:RpcMessage,id:3,protocol:1u>i{result:[1,"fanda@tecka:~/proj/_build/shv/bin$ "]}
+ <== client id: 1 protocol_type: 1 ChainPack <T:RpcMessage,id:10,shvPath:".broker/app",method:"ping">i{}
+ ==> client id: 1 protocol_type: 1 ChainPack <T:RpcMessage,id:10>i{result:true}
+```
 ### Tunnel creation
 1. client1 should call RPC method like `tunnel` or something on remote client2 node, return value will be new tunnel handle. There is no special name for the method, every method which sends `revCallerIds` in response meta data and `revRequestId` inr result is considered to be tunnel creator
 
