@@ -4,7 +4,11 @@
 
 Tunneling is implemented as responses with same request id. `cid` field must be filled in correctly to enable broker to deliver responses to clients on both tunnel ends.
 
-Each RpcRequest can be answered with the `CreateTunnelRequest`
+Basically, each RpcRequest can be answered with the `CreateTunnelRequest`, if called method should open tunnel. Caller can acknowledge this request by replay with `CreateTunnelResponse` and tunnel is created.
+
+Response with `CloseTunnel` set will close tunnel.
+
+Clients can send arbitrary data though tunnel, SHV doesn't need to understand to it.
 
 Creating tunnel has following states `TunnelCtl::State`:
 1. FindTunnelRequest
