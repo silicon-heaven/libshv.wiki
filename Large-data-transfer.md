@@ -10,13 +10,16 @@ Response with `CloseTunnel` set will close tunnel.
 
 Clients can send arbitrary data though tunnel, SHV doesn't need to understand to it.
 
-Creating tunnel has following states `TunnelCtl::State`:
+### Tunnel life cycle
+
+Tunnel has following states `TunnelCtl::State`:
 1. FindTunnelRequest
 2. FindTunnelResponse
 3. CreateTunnelRequest
 4. CreateTunnelResponse
 5. CloseTunnel
 
+### Complex example
 Here is journal of tunneling where:
 1. `shvrsh` asks `shvagent` to open tunneled remote shell session
 1. `shvagent` asks `shvbroker` to find tunelling broker with public IP
