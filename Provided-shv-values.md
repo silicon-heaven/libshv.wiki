@@ -18,11 +18,11 @@ history:/shv/path/provided/node
 ```
 
 ### Find provider in ascendant master broker
-:provider/shv/path/provided/node` or `:provider/.
+`:provider/shv/path/provided/node` or `:provider/.`
 
 example:
 
 find my config on first master broker, which provides `config` service
 ```
-`:config/.`
+:config/.
 ```
