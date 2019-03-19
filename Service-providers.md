@@ -16,26 +16,32 @@ shv/cze/prg/history:/pow/bfs/1
 ```
 
 ### Up calls
-Up calls are used to call method of parent broker providers
+Up calls are used to call method of parent broker providers. Request is send up-stream to parent brokers until provide is found 
+
+Up-calls path can be subscribed
 
 `:service@broker-id/node/shv/path` or `:provider@broker-id/./node/shv/path`
 
 * `broker-id` can be ommited 
 * `./` dot is replaced with mount-point of calling node if the service provider is found.
 
-example:
+examples:
 
-get `config` for `provided/path` from first ascendant broker providing the `config` service for calling node
-```
-:config/./provided/path
-```
-
-### Find provider in ascendant master broker
-`:provider/shv/path/provided/node` or `:provider/./p/a/t/h`
-
-example:
-
-find my config on first master broker, which provides `config` service
+my config
 ```
 :config/.
+```
+
+config of node's child `nd1`
+```
+:config/./nd1
+```
+### Absolute paths calls
+special case of up-call
+
+examples:
+
+get value on `shv/cze/prg/pow/bfs/1` from slave broker connected client
+```
+:shv@/cze/prg/pow/bfs/1
 ```
