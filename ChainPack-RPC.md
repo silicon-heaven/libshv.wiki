@@ -1,7 +1,7 @@
 # ChainPack RPC
 
 * [Well known methods](Well-known-methods)
-* [Provided shv values](Provided-shv-values)
+* [Service providers](Service-providers)
 * [Unified SHV log format](unified-shv-log-format)
 * [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
