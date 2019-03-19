@@ -13,7 +13,7 @@ example:
 get history from first slave broker on path `shv/cze/prg` for node `shv/cze/prg/pow/bfs/1`
 ```
 shv/cze/prg/history:/pow/bfs/1
-``
+```
 
 ### Up calls
 Up calls are used to call method of parent broker providers
