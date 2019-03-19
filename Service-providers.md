@@ -31,7 +31,7 @@ get `config` for `provided/path` from first ascendant broker providing the `conf
 ```
 
 ### Find provider in ascendant master broker
-`:provider/shv/path/provided/node` or `:provider/.`
+`:provider/shv/path/provided/node` or `:provider/./p/a/t/h`
 
 example:
 
