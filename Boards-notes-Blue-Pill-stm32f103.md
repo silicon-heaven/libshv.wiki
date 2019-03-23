@@ -5,3 +5,13 @@
 ```
 openocd -f /usr/share/openocd/scripts/interface/stlink-v2.cfg -f /usr/share/openocd/scripts/target/stm32f1x.cfg
 ```
+unplug and plug USB
+```
+minicom -D /dev/ttyACM0
+```
+or
+```
+tio /dev/ttyACM0
+```
+press Enter 3 times
+
