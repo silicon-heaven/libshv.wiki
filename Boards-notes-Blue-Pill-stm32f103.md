@@ -9,6 +9,14 @@ Nuttx can be configured to provide serial port via device USB.
 ```
 openocd -f /usr/share/openocd/scripts/interface/stlink-v2.cfg -f /usr/share/openocd/scripts/target/stm32f1x.cfg
 ```
+connect to openOCD
+```sh
+telnet localhost 4444
+```
+command openOCD via telnet to flash device
+```sh
+> program /home/fanda/proj/nx/nuttx/nuttx verify reset
+```
 unplug and plug USB
 ```
 minicom -D /dev/ttyACM0
