@@ -8,9 +8,9 @@
 
 ## RpcMessage
 ```
-+--------+---  ---+------+
++--------+--------+------+
 | Length | Format | Data |
-+--------+---  ---+------+
++--------+--------+------+
 ```
 * `Length` - UInt (in chainpack format without leading `PackingSchema` byte) - length of message excluding `Length`, len(Format) + len(Data)
 * `Format` - UInt (in chainpack format without leading `PackingSchema` byte)
