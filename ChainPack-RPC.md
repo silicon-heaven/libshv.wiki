@@ -6,6 +6,19 @@
 * [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
 
+## RpcMessage
+```
++--------+---  ---+------+
+| Length | Format | Data |
++--------+---  ---+------+
+```
+* `Length` - UInt (in chainpack format without leading `PackingSchema` byte) - length of message excluding `Length`, len(Format) + len(Data)
+* `Format` - UInt (in chainpack format without leading `PackingSchema` byte)
+  * `1` - ChainPack
+  * `2` - CPon
+  * `3` - JsonRpc (deprecated)
+* `Data` - message data packed according to `Format`
+
 ## RpcValue
 Very similar to JSON/MessagePack, but each value can have meta information(s) attached. Meta info is of form of dictionary `int_key->RpcValue`, see `MetaIMap` type.
 
