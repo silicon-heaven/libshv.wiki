@@ -78,6 +78,15 @@ Example:
 					{"name": "Right", "value": 1},
 				]
 			},
+			"AncaData": {
+				"type": "List",
+				"fields": [
+					{"name": "ShortTime", "type": "UInt"},
+					{"name": "Voltage", "type": "Int"},
+					{"name": "Current", "type": "Int"},
+					{"name": "Power", "type": "Int"},
+				]
+			},
 			"VTKEventData":{
 				"type": "IMap",
 				"fields": [
