@@ -78,13 +78,17 @@ Example:
 					{"name": "Right", "value": 1},
 				]
 			},
+			"ShortTime": {
+				"type": "UInt",
+				"description":"uint16_t timer incrementing every msec with wrap-around"
+			},
 			"AncaData": {
 				"type": "List",
 				"fields": [
-					{"name": "ShortTime", "type": "UInt"},
-					{"name": "Voltage", "type": "Int"},
-					{"name": "Current", "type": "Int"},
-					{"name": "Power", "type": "Int"},
+					{"name": "shortTime", "type": "ShortTime"},
+					{"name": "voltage", "type": "Int"},
+					{"name": "current", "type": "Int"},
+					{"name": "power", "type": "Int"},
 				]
 			},
 			"VTKEventData":{
