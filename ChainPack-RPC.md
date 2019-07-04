@@ -309,5 +309,4 @@ Superset of JSON, same as JSON for types Map, List, String, int, double
 * Decimal - floating point numbers with decimal point `.` or in exponential format, example: `123.45`, `12345e-2` 
 * BinaryExp (not implemented yet) - floating point numbers with exponent of base `2`, example: `5b3` == `40` 
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
-* `null` can have alternative form `@`
  
