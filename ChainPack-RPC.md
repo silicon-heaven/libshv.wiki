@@ -191,7 +191,7 @@ bit 1: has not msec part flag
 ```
 * Take Int value `msecs since 2018-02-02`
 * if msec part == 0 `val /= 1000`
-* if UTC offset != 0 `val = (val << 7) + (UTC_offset_min / 15)` -63 <= offset <= 63, if offset == -64 then DateTime is invalid `d""`
+* if UTC offset != 0 `val = (val << 7) + (utc_offset_min / 15)` -63 <= offset <= 63
 * `val <<= 2`
 * set flags for TZ and msec part
 
