@@ -4,55 +4,21 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 ## ShvPath syntax
 ### attached dir path segment
-* `:service` - Direct call
-* `>service` - Down call
-* `<service` or `<service@broker-id` - Up call
+* `service:node/path` - provider up call
 
-### Direct call
-Direct calls are used when call of provided method on certain mounted broker is needed.
+### Provider up call
+Root node `service` of caller broker is searched for `node/path`. If path is not found request is sent to parent brokers until it is found.
 
-`shv/path/mounted-brker/:service/node1/node2` will forward request to `mounted-broker` where method on path `service/node1/node2` is called.
-
-If no broker is mounted on path before the provider path segment, then error is thrown.
-
-example:
-
-get history from slave broker on path `shv/cze/prg` for node `shv/cze/prg/pow/bfs/1`
-```
-shv/cze/prg/:history/pow/bfs/1
-```
-
-### Down calls
-Down calls are used to call method of descendant broker providers. Request is sent down along shv-path (`path/rest`) until broker with provided `service` and optionally requested `broker-id` is found. 
-
-`node/shv/path/>service@broker-id/path/rest`
-
-* `broker-id` can be omitted 
-
-examples:
-
-history of `node/path` provided by first history provider under shv-path `shv/cze/prg` 
-```
-shv/cze/prg/>history/node/path
-```
-
-### Up calls
-Up calls are used to call method of parent broker providers. Request is send up-stream to parent brokers until provide is found 
-
-
-`<service@broker-id:/node/shv/path` or `<provider@broker-id:/./node/shv/path`
-
-* `broker-id` can be ommited 
-* `./` dot is replaced with mount-point of calling node if the service provider is found.
+If path starts with `.` then `.` is replaced with mount-path of the caller.
 
 examples:
 
 my config
 ```
-<config:/.
+config:.
 ```
 
 config of node's child `nd1`
 ```
-:config/./nd1
+config:./nd1
 ```
