@@ -145,7 +145,7 @@ Notes:
 1. It is a device responsibility to ensure monotonic `timestamp`. When device boots, it have to read last log entry and remember recently logged `timestamp`. If device time after reboot is lover than recent TS, it have to log new events with the `recent timestamp`. Even if new timestamps will not be correct, they can be reconstructed later on, when device will connect to internet and sync system time with NTP, using `uptime` value.
 1. It is necessary to keep `timestamp` monotonic even if it is not correct to enable binary search in logs and to generate the `Unified log format` easily. 
 1. `\n` and `\t` are good line and field separators, since they never appear in Cpon packed values
-1. One option to implement device logs was to use SQLite. Simple file was choosen according to [Do the simplest thing that could possibly work](https://ronjeffries.com/xprog/articles/practices/pracsimplest/) rule from following reasons:
+1. One option to implement device logs was to use SQLite. Simple file was chosen according to [Do the simplest thing that could possibly work](https://ronjeffries.com/xprog/articles/practices/pracsimplest/) rule from following reasons:
   1. Append line to file is really cheep and fast in almost every possible OS
   1. To ensure DB consistency even when device is rebooted suddenly, Sqlite will create rollback journal on SD card https://www.sqlite.org/tempfiles.html , this can produce undesirable write cycles on EEPROM. 
   1. restore corrupted text log file is pretty easy task comparing to do the same thing with Sqlite
@@ -153,6 +153,15 @@ Notes:
 
 log file example
 ```
-1970-01-11T15:38:50.104Z--->123456--->status--->2u
-1970-01-11T18:51:37.987Z--->123457--->status--->1u
+1970-01-11T15:38:50.104Z--->123456--->status--->2u--->52345u--->chng
+1970-01-11T18:51:37.987Z--->123457--->status--->1u--->12345u--->fastchng
 ```
+Columns:
+1. monotonic timestamp
+1. boottime
+1. shv/path
+1. value
+1. short-time - uint16_t number of miliseconds reported by device without RTC
+1. domain - values can be grouped to domains
+  * `chng` value change, it is used primarily for digital slow signals
+  * `fastchng` - analog values changing all the time
