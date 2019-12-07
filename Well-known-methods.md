@@ -5,7 +5,9 @@ client starts handshake with server when TCP connection is established
 
 client ChainPack connection: `<id:1, method:"hello">i{}` or JSON connection: `{"id":1, "method":"hello"}`
 
-server ChainPack connection: `<8:1>i{2:{"nonce":"2101306386"}}` or JSON connection: `{"id":1, "result":{"nonce":"2101306386"}}`
+server ChainPack connection: `<id:1>i{result:{"nonce":"2101306386"}}` or JSON connection: `{"id":1, "result":{"nonce":"2101306386"}}`
+
+Server response result might contain parameter `pubKey` to check server identity. RSA-OAEP login password encription can be used then.
 
 ## login
 client authorization to server when `hello` response is received
