@@ -21,6 +21,10 @@ client: `<1:1, 8:2, 10:"login">i{1:{"login":{"password":"3d613ce0c3b59a36811e4ac
 
 server: `<8:2>i{2:{"clientId":68384}}`
 
+When `RSA-OAEP` is used than client can send in `login` method together with `password` also `nonce`, which is HEX of RSA-OAEP digest of random number. Server response must contain `clientNonce` field in result containing decrypted plain `nonce` number. This way the server identity can be ensured.
+
+RAS-OAEP login type is not implemented yet.
+
 ## ping
 
 client calls method `ping` on node `.broker/app` as its heart-beat. Is server does not receive client's ping for time longer than `idleWatchDogTimeOut` then server aborts TCP connection
