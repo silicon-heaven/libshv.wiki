@@ -10,8 +10,9 @@
 
 ## Access Grant
 Acces grant is rpc value of next forms:
-* `Int`, then it is `accessLevel`
-* `String`, then it is `role`.
+* `Int`, then it is `accessLevel` as `Int`.
+* `String`, then it is `accessLevel` as `String`.
+* `IMap` of meta type `Role`.
   * If it is forwarded to slave broker, then it will be checked by `Access Grant find algorithm` again.
   * If it is forwarded to shv client, then it will be converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)`
 * `IMap` of meta type `UserLogin`.
