@@ -10,17 +10,16 @@
 
 ## Access Grant
 Acces grant is rpc value of next forms:
-* `Int`, then it is `accessLevel` as `Int`.
-  * If it is forwarded to slave broker, then it will be forwarded to client without checks. Request is authorized by master broker.
-  * If it is forwarded to shv client, then it is `accessLevel`.
+* `Int`, then it is `accessLevel`.
 * `String`, then id is `Role`.
-  * If it is forwarded to slave broker, then it will be forwarded to client without checks. Request is authorized by master broker.
-  * If it is forwarded to shv client, then it will be converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)`
-* `String` of meta type `ForwardedRole`.
-  * If it is forwarded to slave broker, then it will be checked by `Access Grant find algorithm` again.
-  * If it is forwarded to shv client, then it will be converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)`
-* `IMap` of meta type `UserLogin`.
-  * If it is forwarded to slave broker, then
-    * User login is checked and its roles on slave broker are found.
-    * `Access Grant find algorithm` is run again
-  * If it is forwarded to shv client, then it will be converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)`
+* `IMap`, then it is `AccessGrant`, meta type `AccessGrant` is optional. 
+  * Possible fields: Type = 1, NotResolved, Role, AccessLevel, User, Password, LoginType
+
+Access grants in client requests are removed by broker form security reasons. Only broker can set this field in RpcRequest. 
+
+* If slave broker receives RpcMessage 
+  * if `NotResolved` field is set, then grant is checked by `Access Grant find algorithm` and rewritten to new access grant found. RpcMessage is forwarded downstream with new grant set. New grant might  be resolved or not, it depends on slave broker ACL config.
+  * if `NotResolved` field is not set, then RpcMessage is forwarded downstream with original grant unchanged. Request is authorized by master broker. 
+* If client receives RpcMessage
+  * `NotResolved` field is ignored.
+  * Access grant from RpcMessage is converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)` on client implementation.
