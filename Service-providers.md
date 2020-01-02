@@ -4,7 +4,7 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 ## ShvPath syntax
 ### attached dir path segment
-* `service:node/path` - provider up call
+* `service:/node/path` - provider up call
 
 ### Provider up call
 Root node `service` of caller broker is searched for `node/path`. If path is not found request is sent to parent brokers until it is found.
@@ -15,10 +15,10 @@ examples:
 
 my config
 ```
-config:.
+config:/.
 ```
 
 config of node's child `nd1`
 ```
-config:./nd1
+config:/./nd1
 ```
