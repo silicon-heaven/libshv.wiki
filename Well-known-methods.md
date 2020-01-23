@@ -5,9 +5,11 @@ client starts handshake with server when TCP connection is established
 
 client ChainPack connection: `<id:1, method:"hello">i{}` or JSON connection: `{"id":1, "method":"hello"}`
 
+Client `hello` might contain parameter `pubKey` to check client identity using RSA-OAEP.
+
 server ChainPack connection: `<id:1>i{result:{"nonce":"2101306386"}}` or JSON connection: `{"id":1, "result":{"nonce":"2101306386"}}`
 
-Server response result might contain parameter `pubKey` to check server identity. RSA-OAEP login password encription can be used then.
+Server response result might contain parameter `pubKey` to check server identity. RSA-OAEP login password encryption can be used then.
 
 ## login
 client authorization to server when `hello` response is received
@@ -21,7 +23,10 @@ client: `<1:1, 8:2, 10:"login">i{1:{"login":{"password":"3d613ce0c3b59a36811e4ac
 
 server: `<8:2>i{2:{"clientId":68384}}`
 
-When `RSA-OAEP` is used than client can send in `login` method together with `password` also `nonce`, which is HEX of RSA-OAEP digest of random number. Server response must contain `clientNonce` field in result containing decrypted plain `nonce` number. This way the server identity can be ensured.
+### RSA-OAEP authorization
+1. Client sends RSA-OAEP(nonce + HEX(SHA1(password))) encrypted by client private key in `password`
+1. If server identity have to be checked, server sends in login respose RSA-OAEP(nonce + HEX(SHA1(password))) using its private key.
+1. Client can check using server public key, that data received are the same `nonce + HEX(SHA1(password))`
 
 RAS-OAEP login type is not implemented yet.
 
