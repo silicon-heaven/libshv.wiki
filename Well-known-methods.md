@@ -32,7 +32,9 @@ RAS-OAEP login type is not implemented yet.
 
 ## ping
 
-client calls method `ping` on node `.broker/app` as its heart-beat. Is server does not receive client's ping for time longer than `idleWatchDogTimeOut` then server aborts TCP connection
+client calls method `ping` on node `.broker/app` as its heart-beat. Is server does not receive client's ping for time longer than `idleWatchDogTimeOut` then server aborts TCP connection.
+
+`ping` return value is not specified yet.
 
 ## ls
 list node children
