@@ -1,13 +1,13 @@
 # Well known methods
 
 ## hello
+parameters:
+* `clientType` (optional) type of client
+* `clientPubKey` (optional) client RSA public key
+
 client starts handshake with server when TCP connection is established
 
 client ChainPack connection: `<id:1, method:"hello">i{}` or JSON connection: `{"id":1, "method":"hello", "params": {"clientType": "shvspy"}}`
-
-`hello` parameters:
-* `clientType` (optional) type of client
-* `clientPubKey` (optional) client RSA public key
 
 Client `hello` might contain parameter `clientPubKey` to check client identity using RSA-OAEP.
 
