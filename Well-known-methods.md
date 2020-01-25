@@ -5,13 +5,15 @@ client starts handshake with server when TCP connection is established
 
 client ChainPack connection: `<id:1, method:"hello">i{}` or JSON connection: `{"id":1, "method":"hello", "params": {"clientType": "shvspy"}}`
 
-`clientType` is optional
+`hello` parameters:
+* `clientType` (optional) type of client
+* `clientPubKey` (optional) client RSA public key
 
-Client `hello` might contain parameter `pubKey` to check client identity using RSA-OAEP.
+Client `hello` might contain parameter `clientPubKey` to check client identity using RSA-OAEP.
 
 server ChainPack connection: `<id:1>i{2:{"nonce":"2101306386"}}` or JSON connection: `{"id":1, "result":{"nonce":"2101306386"}}`
 
-Server response result might contain parameter `pubKey` to check server identity. RSA-OAEP login password encryption can be used then.
+Server response result might contain parameter `serverPubKey` to check server identity. RSA-OAEP login password encryption can be used then.
 
 ## login
 client authorization to server when `hello` response is received
