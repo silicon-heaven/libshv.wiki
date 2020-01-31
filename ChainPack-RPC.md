@@ -65,7 +65,7 @@ No packed data after *PackingSchema*.
 ##### UInt
 Values 0-63 are packed directly in `PackingSchema` to save one byte.
 
-LSB is less significant byte
+LSB is least significant byte
 ```
  0 ...  7 bits  1  byte  |0|x|x|x|x|x|x|x|<-- LSB
  8 ... 14 bits  2  bytes |1|0|x|x|x|x|x|x| |x|x|x|x|x|x|x|x|<-- LSB
@@ -101,7 +101,7 @@ Values 0-63 are packed directly in `PackingSchema` like `64+n` to save one byte.
 
 Signed int is stored in the same way as the unsigned one, the only difference is that the sign bit is stored at possition marked by `s`
 
-LSB is less significant byte
+LSB is least significant byte
 
 s is sign bit
 ```
