@@ -47,7 +47,10 @@ list node children
 
 * node_id_pattern: currently supported are `empty string` to list all children or `node_id` to call methods on particular node or discover if node exists
 * attributes: bitfield of method attribute values to return. Currently supported attributes:
-  1. `HasChildren` = 1 << 0
+  1. `HasChildren` = 1 << 0 with return values
+    * true - children exist
+    * false - no children
+    * null - info unavailable, for examble broker client-mount node must make RPC call do discover this
 
 * return: `[[node_id_1 [, ret_1, ..., ret_n], ..., [node_id_n [, ret_1, ..., ret_n]]`
 
