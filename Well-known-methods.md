@@ -65,8 +65,8 @@ Calling `dir()` is the same as calling `dir(["", 0])`
 * `attributes`: bitfield of method attribute values to return. Currently supported attributes:
   1. `Signature` = 1 << 0
   1. `Flags` = 1 << 1 
-  1. `AccessLevel` = 1 << 2 
-  1. `Help` = 1 << 3 
+  1. `AccessGrant` = 1 << 2 
+  1. `Description` = 1 << 3 
 * return: `[[method_1 [, attr_val_1, ..., attr_val_n], ..., [node_id_n [, attr_val_1, ..., attr_val_n]]`
 
 `Flags`:
