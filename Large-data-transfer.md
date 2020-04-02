@@ -67,7 +67,7 @@ Here is journal of tunneling where:
 3 <== <T:RpcMessage,id:2,method:"login">i{params:{"login":{"password":"6299fa3137d1615cbc93a7de35edd3b6de0bfaea","type":"SHA1","user":""},"options":{"idleWatchDogTimeOut":0,"tunnel":{"secret":"ef9b3cd47426dfbfb295a63df5e0e8bf57ffafae"}}}}
 3 ==> <T:RpcMessage,id:2>i{result:{"clientId":3}}
 ```
-`shvrexec` opens tunnel like response to `request id 3` (previous method call `runPtyCmd`), response contains tunneling broker public IP and also the secret to login. Note `rcid` field, this enables to make response to this response. Note `TunnelCtl::State::CreateTunnelRequest`
+`shvrexec` opens tunnel as response to `request id 3` (previous method call `runPtyCmd`), response contains tunneling broker public IP and also the secret to login. Note `rcid` field, this enables to make response to this response. Note `TunnelCtl::State::CreateTunnelRequest`
 ```
 3 <== <T:RpcMessage,id:3,cid:2,rcid:null,tctl:<T:TunnelCtl>i{State:3,Host:"10.0.3.93",Port:3755,Secret:"ef9b3cd47426dfbfb295a63df5e0e8bf57ffafae",RequestId:3,CallerIds:2}>i{}
 2 ==> <T:RpcMessage,id:3,protocol:1u,rcid:3,tctl:<T:TunnelCtl>i{State:3,Host:"10.0.3.93",Port:3755,Secret:"ef9b3cd47426dfbfb295a63df5e0e8bf57ffafae",RequestId:3,CallerIds:2}>i{}
