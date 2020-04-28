@@ -16,6 +16,20 @@ examples:
 * `config:` my config
 * `config:/gps` my config `gps` node
 
+```
++- shv
+|  +- my
+|     +- device
+|        +- node
++- config
+|  +- my
+|     +- device
+|        +- node
+|           +- gps
++- history
+   ...
+```
+
 ### Access control
 Each node has right to read it's attached nodes, so `service:` namespace is not checked for access rights. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
 
