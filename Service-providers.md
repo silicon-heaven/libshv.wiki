@@ -4,21 +4,19 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 ## ShvPath syntax
 ### attached dir path segment
-* `service:/node/path` - provider up call
+* `service:/path` - first upstream provider call
+* `service@name:/path` - provider with name call
+* `service@:/path` - root provider call
 
-### Provider up call
-Root node `service` of caller broker is searched for `node/path`. If path is not found request is sent to parent brokers until it is found.
-
-If path starts with `.` then `.` is replaced with mount-path of the caller.
+### Provider call
+`path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
 examples:
 
-my config
-```
-config:/.
-```
+* `config:` my config
+* `config:/gps` my config `gps` node
 
-config of node's child `nd1`
-```
-config:/./nd1
-```
+### Access control
+Each node has right to read it's attached nodes, so `service:` namespace is not checked for access rights. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
+
+Node1 cannot read Node2 attached properties beacause it is mounted on other path.
