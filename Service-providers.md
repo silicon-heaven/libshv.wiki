@@ -31,4 +31,4 @@ examples:
 ### Access control
 Each node has right to read it's attached nodes, so `service:` namespace is not checked for access rights. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
 
-Node1 cannot read Node2 attached properties beacause it is mounted on other path.
+`node1` cannot read `node2` attached properties because it is mounted on other path.
