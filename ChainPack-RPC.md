@@ -66,7 +66,7 @@ Example:
 +---------------+------------+
 ```
 * `PackingSchema` - uint8_t
-* **PackedData** - binary blob of arbitrary length interpreted according to `PackingSchema`
+* `PackedData` - binary blob of arbitrary length interpreted according to `PackingSchema`
 
 #### PackingSchema
 ```
