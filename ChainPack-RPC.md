@@ -16,7 +16,7 @@
 * `Format` - UInt (in chainpack format without leading `PackingSchema` byte)
   * `1` - ChainPack
   * `2` - CPon
-  * `3` - JsonRpc (deprecated)
+  * `3` - JsonRpc, this protocol is deprecated since it DOES NOT support values metadata
 * `Data` - message data packed according to `Format`
 
 ## RpcValue
