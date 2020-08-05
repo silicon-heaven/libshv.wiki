@@ -8,7 +8,14 @@ make distclean
 make menuconfig 
 make
 ```
-compile openOCD
+Add udev rules for CMSIS DAP https://arm-software.github.io/CMSIS_5/DAP/html/index.html
+
+[cmsis-dap.rules](files/cmsis-dap.rules)
+```sh
+cp cmsis-dap.rules /etc/udev/
+cd /etc/udev/rules.d && ln -s ../cmsis-dap.rules 89-cmsis-dap.rules && udevadm control --reload-rules
+```
+Compile openOCD
 ```sh
 git clone https://git.code.sf.net/p/openocd/code openocd-code
 cd openocd-code
