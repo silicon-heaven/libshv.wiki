@@ -39,11 +39,19 @@ connect to openOCD
 ```sh
 telnet localhost 4444
 ```
-command openOCD via telnet to flash device
+command openOCD via telnet to flash device unfortunatell doesn't work with current version of openOCD, so following command probably will not work.
 ```sh
 > program /home/fanda/proj/nx/nuttx/nuttx verify reset
 ```
 connect to serial console (press ENTER twice to show prompt)
 ```sh
 tio /dev/ttyACM0 
+```
+Launch GDB
+```sh
+gdb-multiarch /home/fanda/proj/nx/nuttx/nuttx
+```
+Connect gdb to target from gdb prompt
+```
+target remote localhost:3333
 ```
