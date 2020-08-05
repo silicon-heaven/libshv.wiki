@@ -22,7 +22,7 @@ mkdir build && cd build
 make
 make install
 ```
-run openOCD
+run openOCD [imxrt.cfg](imxrt-cfg)
 ```sh
 /opt/openocd/bin/openocd -d -f imxrt.cfg
 ```
