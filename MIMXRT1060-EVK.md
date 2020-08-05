@@ -4,13 +4,27 @@ compile Nuttx
 ```sh
 cd /home/fanda/proj/nx/nuttx
 make distclean
-./tools/configure.sh stm32f746g-disco/fb
-make qconfig 
+./tools/configure.sh imxrt1060-evk:nsh
+make menuconfig 
 make
+```
+compile openOCD
+```sh
+git clone https://git.code.sf.net/p/openocd/code openocd-code
+cd openocd-code
+./bootstrap
+cd ..
+mkdir build && cd build
+../openocd-code/configure --enable-maintainer-mode --prefix=/opt/openocd \                                                                                                                     
+  --enable-ftdi --enable-parport --enable-usbprog --enable-cmsis-dap \
+  --enable-ep93xx --enable-at91rm9200 --enable-jlink --enable-arm-jtag-ew \
+  --enable-rlink --enable-usb_blaster_libftdi --enable-vsllink
+make
+make install
 ```
 run openOCD
 ```sh
-~/proj/openocd/build/src/openocd -s ~/proj/openocd/openocd-code/tcl -f interface/stlink.cfg -f target/stm32f7x.cfg
+/opt/openocd/bin/openocd -d -f imxrt.cfg
 ```
 connect to openOCD
 ```sh
@@ -22,13 +36,5 @@ command openOCD via telnet to flash device
 ```
 connect to serial console (press ENTER twice to show prompt)
 ```sh
-minicom -D /dev/ttyACM0 
-```
-or
-```sh
 tio /dev/ttyACM0 
-```
-Run frame buffer test in `nsh`
-```sh
-nsh> fb
 ```
