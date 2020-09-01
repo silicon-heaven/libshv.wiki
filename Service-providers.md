@@ -3,12 +3,11 @@
 SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide axtra functionality (nodes, methods) if they are not provided by SHV node itself.
 
 ## Attached nodes
-### attached dir path segment
-* `service^/path` - first upstream provider call
-* `service@config^/path` - provider named `config` call
-* `service@^/path` - root provider call
+### Provider call with relative path
+* `service:/path` - first upstream provider call
+* `service@config:/path` - provider named `config` call
+* `service@:/path` - root provider call
 
-### Provider call
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
 examples:
@@ -25,15 +24,15 @@ examples:
    ...
 ```
 
-* `config^` my config, absolute path: `config/my/device`
-* `config^/gps` my config `gps` node, absolute path: `config/my/device/gps`
+* `config:/device.conf` my config, absolute path: `config/my/device/device.conf`
+* `config:/gps/device.conf` my config `gps` node, absolute path: `config/my/device/gps/device.conf`
 
-### Access control
-Each node has right to read it's attached nodes, so `service:` namespace is not checked for access rights. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
+#### Access control
+Each node has right to read/write it's attached nodes. Requests are forwarded to service provider with access role 'wr'. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
 
-`node1` cannot read `node2` attached properties because it is mounted on other path.
+### Provider call with absolute path
+same as relative path, but path is not extended by prepending caller node mount path
 
-## Calling service providers on absolute paths
 Use-case: Reading attached nodes of other node
 * `service|/path` - first upstream provider call
 * `service@name|/path` - provider with name call
