@@ -5,7 +5,7 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 ## Attached nodes
 ### attached dir path segment
 * `service^/path` - first upstream provider call
-* `service@name^/path` - provider with name call
+* `service@config^/path` - provider named `config` call
 * `service@^/path` - root provider call
 
 ### Provider call
