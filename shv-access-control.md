@@ -18,8 +18,8 @@ Acces grant is rpc value of next forms:
 Access grants in client requests are removed by broker form security reasons. Only broker can set this field in RpcRequest. 
 
 * If slave broker receives RpcMessage 
-  * if `NotResolved` field is set, then grant is checked by `Access Grant find algorithm` and rewritten to new access grant found. RpcMessage is forwarded downstream with new grant set. New grant might  be resolved or not, it depends on slave broker ACL config.
-  * if `NotResolved` field is not set, then RpcMessage is forwarded downstream with original grant unchanged. Request is authorized by master broker. 
+  * if `grant` field IS SET, then RpcMessage is forwarded downstream with original grant unchanged. Request is authorized by master broker. 
+  * if `grant` field IS NOT SET, then role `masterBroker` is used in `Access Grant find algorithm` to resolve access grant. 
 * If client receives RpcMessage
   * `NotResolved` field is ignored.
   * Access grant from RpcMessage is converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)` on client implementation.
