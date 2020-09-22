@@ -19,7 +19,7 @@ Access grants in client requests are removed by broker form security reasons. On
 
 * If slave broker receives RpcMessage 
   * if `grant` field IS SET, then RpcMessage is forwarded downstream with original grant unchanged. Request is authorized by master broker. 
-  * if `grant` field IS NOT SET, then role `masterBroker` is used in `Access Grant find algorithm` to resolve access grant. 
+  * if `grant` field IS NOT SET, then role `masterBroker` is used in access grant resolution using `access` table. This is used mainly for service calls as (un)subscribe propagation to slave brokers etc. 
 * If client receives RpcMessage
   * `NotResolved` field is ignored.
   * Access grant from RpcMessage is converted to `accessLevel` by method `ShvNode::grantToAccessLevel(...)` on client implementation.
