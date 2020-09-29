@@ -4,9 +4,9 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 ## Attached nodes
 ### Provider call with relative path
-* `service:/path` - first upstream provider call
-* `service@config:/path` - provider named `config` call
-* `service@:/path` - root provider call
+* `foo:/path` - first upstream `foo` provider call
+* `foo@bar:/path` - `foo` provider on broker named `bar` call
+* `foo@:/path` - `foo` provider on root broker call
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
