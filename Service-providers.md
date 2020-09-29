@@ -24,9 +24,9 @@ examples:
    ...
 ```
 
-* `config<:/device.conf` my config, absolute path: `config/my/device/device.conf`
-* `config<:/gps/device.conf` my config `gps` node, absolute path: `config/my/device/gps/device.conf`
-* `sites<:/_files/anca.conf`
+* `config~:/device.conf` my config, absolute path: `config/my/device/device.conf`
+* `config~:/gps/device.conf` my config `gps` node, absolute path: `config/my/device/gps/device.conf`
+* `sites~:/_files/anca.conf`
 
 #### Access control
 Each node has right to read/write it's attached nodes. Requests are forwarded to service provider with access role 'wr'. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
