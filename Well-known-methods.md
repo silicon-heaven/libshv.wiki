@@ -20,7 +20,7 @@ client authorization to server when `hello` response is received
 
 login types:
 * PLAIN
-* SHA1 - password == HEX(SHA1(nonce + HEX(SHA1(password))))
+* SHA1 - `password == HEX(SHA1(nonce + HEX(SHA1(password))))`
 * RSA-OAEP
 
 client: `<1:1, 8:2, 10:"login">i{1:{"login":{"password":"3d613ce0c3b59a36811e4acbad533ee771afa9f3", "user":"iot", "type":"SHA1"}, "options":{"device":{"deviceId":"bfsview_test", "mountPoint":""}, "idleWatchDogTimeOut":180}}}`
