@@ -2,11 +2,10 @@
 
 SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide axtra functionality (nodes, methods) if they are not provided by SHV node itself.
 
-## Attached nodes
-### Up-tree calls
-#### Provider call with relative path
+## Up-tree calls (towards the root)
+### Provider call with relative path
 * `foo~:/path` - first up-tree `foo` provider call
-* `foo@bar~:/path` - `foo` provider on broker named `bar` call
+* `foo@bar~:/path` - `foo` provider on broker with ID `bar` call
 * `foo@~:/path` - `foo` provider on root broker call
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
@@ -29,17 +28,28 @@ examples:
 * `config~:/gps/device.conf` my config `gps` node, absolute path: `config/my/device/gps/device.conf`
 * `sites~:/_files/anca.conf`
 
-##### Access control
+#### Access control
 Each node has right to read/write it's attached nodes. Requests are forwarded to service provider with access role 'wr'. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
 
-#### Provider call with absolute path
+### Provider call with absolute path
 same as relative path, but path is not extended by prepending caller node mount path
 
 Use-case: Reading attached nodes of other node
 * `service|:/path` - first upstream provider call
-* `service@name|:/path` - provider with name call
+* `service@broker-id|:/path` - provider with name call
 * `service@|:/path` - root provider call
 
 ### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
+
+### Notes
+1. Service providers calls without `broker-id` specified can be ambiguous in case that some broker in hierarchy will disconnect from it's parent. This broker becomes to be a new `root`. Client does not recognize this. 
+   * There is one use-case for this. ServiceProviders replicate its sub-tree from master, so it does not matter which one will answer to the RPC request, since responses should be always the same. But I'm still not sure if this feature can be useful. Rather not.
+1. `broker-id` of first super-broker can be discovered by call: `.broker/app/masterBrokerId()` on current broker.
+1. There is still risk, that particular service provider will be disconnected during up-tree introspection. `.broker@super-id|:/app/providedServices()` can fix this.
+
+## Down-tree calls (DRAFT)
+
+* `foo>:/path/to/the/node` - first up-tree `foo` provider call
+* `foo@broker-id>:/path/to/the/node` - first up-tree `foo` provider call
 
