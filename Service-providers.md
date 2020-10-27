@@ -3,8 +3,9 @@
 SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide axtra functionality (nodes, methods) if they are not provided by SHV node itself.
 
 ## Attached nodes
-### Provider call with relative path
-* `foo~:/path` - first upstream `foo` provider call
+### Up-tree calls
+#### Provider call with relative path
+* `foo~:/path` - first up-tree `foo` provider call
 * `foo@bar~:/path` - `foo` provider on broker named `bar` call
 * `foo@~:/path` - `foo` provider on root broker call
 
@@ -28,10 +29,10 @@ examples:
 * `config~:/gps/device.conf` my config `gps` node, absolute path: `config/my/device/gps/device.conf`
 * `sites~:/_files/anca.conf`
 
-#### Access control
+##### Access control
 Each node has right to read/write it's attached nodes. Requests are forwarded to service provider with access role 'wr'. Note, that service provider path cannot be absolute, it is always relative to caller node mount point.
 
-### Provider call with absolute path
+#### Provider call with absolute path
 same as relative path, but path is not extended by prepending caller node mount path
 
 Use-case: Reading attached nodes of other node
