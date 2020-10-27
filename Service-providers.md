@@ -10,7 +10,7 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
-examples:
+#### examples:
 
 ```
 +- shv
@@ -39,7 +39,7 @@ Use-case: Reading attached nodes of other node
 * `service@broker-id|:/path` - provider with name call
 * `service@|:/path` - root provider call
 
-### Access control
+#### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
 
 ### Notes
