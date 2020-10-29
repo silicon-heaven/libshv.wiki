@@ -50,7 +50,7 @@ If service provider path is absolute, then roles of calling sub-broker are used 
 
 ## Down-tree calls (DRAFT)
 
-* `foo@broker-id>:/path/to/the/node` - first up-tree `foo` provider call
+* `foo@bar>:/path/to/the/node` - `foo` provider will be called on first up-tree broker with id == `bar` 
 * `.broker/app/slaveBrokerId("path/to/the/node")` - returns ID first slave broker along the `path/to/the/node`. Let returns for example `slaveA`
 * `.broker@slaveA>:/app/slaveBrokerId("path/to/the/node")` - will returns ID first slave broker of broker with `id == slaveA` along the `path/to/the/node`.
 
