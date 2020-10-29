@@ -54,3 +54,6 @@ If service provider path is absolute, then roles of calling sub-broker are used 
 * `.broker/app/slaveBrokerId("path/to/the/node")` - returns ID first slave broker along the `path/to/the/node`. Let returns for example `slaveA`
 * `.broker@slaveA>:/app/slaveBrokerId("path/to/the/node")` - will returns ID first slave broker of broker with `id == slaveA` along the `path/to/the/node`.
 
+### Notes
+1. Slave broker have to somehow translate path from request to it's address space. 
+   * For example:  `history@slave-mpk>:/shv/pol/ols/mpk/tram/sig/zoneA1-predator/anca1` will be processed by `slave-mpk` sub-broker as `history/pol/ols/mpk/tram/sig/zoneA1-predator/anca1` because `mpk` is exported as `shv/mpk`
