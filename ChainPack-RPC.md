@@ -6,6 +6,14 @@
 * [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
 
+## Connectors
+* C - `malloc()` free implementation
+* C++
+* D
+* JavaScript
+* Python
+* Rust - https://github.com/silicon-heaven/chainpack-rs
+
 ## RpcMessage
 ```
 +--------+--------+------+
