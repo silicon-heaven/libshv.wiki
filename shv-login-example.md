@@ -42,3 +42,8 @@ Example:
   * `format` is 1 byte specifying the data format used
     * `1` for binary `ChainPack`, which is the preferred one
     * `2` for text `Cpon`, which is utilized mainly for debugging purposes
+* Every message consist of `<meta-data-part>` and `i{data-part}`, for example:
+  * `<1:1,8:17,10:"hello">i{}` means:
+    * `1:1` - `type: ChainPack RPC`
+    * `8:17` - `requestId: 17`
+    * `10:"hello"` - `method: hello`
