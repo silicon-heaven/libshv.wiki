@@ -20,7 +20,7 @@ when anything is wrong (password or user-name), then server replies with error
 ```
 <1:1,8:16>i{3:i{1:8,2:"Invalid authentication for user: tester reason: Invalid password. at: 127.0.0.1:33920"}}
 ```
-Wireshark files with capured communication:
+Wireshark files with captured communication:
 * [chainpack-plain-password-login.pcapng](files/chainpack-plain-password-login.pcapng)
 * [cpon-plain-password-login.pcapng](files/cpon-plain-password-login.pcapng)
 
@@ -38,6 +38,10 @@ Example:
 ==> <1:1,8:18,10:"login">i{1:{"login":{"password":"0b72f013e8b65a6a57386f0ec3b85e2517b500bc","type":"SHA1","user":"tester"},"options":{"idleWatchDogTimeOut":180}}}
 <== <1:1,8:18>i{2:{"clientId":4}}
 ```
+Wireshark files with captured communication:
+* [chainpack-sha1-password-login.pcapng](files/chainpack-sha1-password-login.pcapng)
+* [cpon-sha1-password-login.pcapng](files/cpon-sha1-password-login.pcapng)
+
 ## Notes
 * RPC calls on server can be coded by `Cpon` (text) or `ChainPack` (binary) protocol
 * Every message has following form `| length | format | data |` where:
