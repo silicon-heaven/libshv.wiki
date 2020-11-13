@@ -43,14 +43,14 @@ Example:
     * `1` for binary `ChainPack`, which is the preferred one
     * `2` for text `Cpon`, which is utilized mainly for debugging purposes
 * Every message consist of `<meta-data-part>` and `i{data-part}`, see [[ChainPack-RPC#rpc]] for example:
-  * `<1:1,8:17,10:"hello">i{}` means:
+  * `<1:1,8:17,10:"hello">i{}` is RPC request since meta-data contains `method` key `10`:
     * meta part
       * `1:1` - `type: ChainPack RPC`
       * `8:17` - `requestId: 17`
       * `10:"hello"` - `method: hello`
     * data part
       * `empty` - no parameter
-  * `<1:1,8:17>i{2:{"nonce":"1429255113"}}` means:
+  * `<1:1,8:17>i{2:{"nonce":"1429255113"}}` is RPC response since meta-data does not contain `method` key `10`:
     * meta part
       * `1:1` - `type: ChainPack RPC`
       * `8:17` - `requestId: 17`, actualy response to request with id == 17
