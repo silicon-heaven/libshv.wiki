@@ -34,3 +34,11 @@ Example:
 ==> <1:1,8:18,10:"login">i{1:{"login":{"password":"0b72f013e8b65a6a57386f0ec3b85e2517b500bc","type":"SHA1","user":"tester"},"options":{"idleWatchDogTimeOut":180}}}
 <== <1:1,8:18>i{2:{"clientId":4}}
 ```
+## Notes
+* RPC calls on server can be coded by `Cpon` (text) or `ChainPack` (binary) protocol
+* Every message has following form `| length | format | data |` where:
+  * `length` is length of `data` + 1
+    * `length` is coded as `ChainPack UInt data`, see [[ChainPack-RPC#uint]]
+  * `format` is 1 byte specifying the data format used
+    * `1` for binary `ChainPack`, which is the preferred one
+    * `2` for text `Cpon`, which is utilized mainly for debugging purposes
