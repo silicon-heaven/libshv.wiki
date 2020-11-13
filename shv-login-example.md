@@ -1,4 +1,4 @@
-# Session example
+# Login example
 ## Login with plain password
 Client connects to server, than it calls the method [[hello | Well-known-methods#hello]]
 ```
