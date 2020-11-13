@@ -1,5 +1,5 @@
 # Well known methods
-
+* [Login example](shv-login-example)
 ## hello
 parameters:
 * `clientType` (optional) type of client
