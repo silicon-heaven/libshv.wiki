@@ -27,11 +27,11 @@ Following access rules examples are sorted from most specific to least specific
 | `foo/bar` | `baz` | exact match |
 | `foo/bar` | `` | exact match in path |
 | `foo/bar/**` | `baz` | longer path prefix match, exact method match | 
-| `foo/bar/**` | `` | longer path prefix match, any mathod | 
+| `foo/bar/**` | `` | longer path prefix match, any method | 
 | `foo/**` | `baz` | shorter path prefix match, exact method match |  
-| `foo/**` | `` | shorter path prefix match, any mathod |  
+| `foo/**` | `` | shorter path prefix match, any method |  
 | `**` | `baz` | any path, exact method match |
-| `**` | `` | any path, any mathod |  
+| `**` | `` | any path, any method |  
 
 ## Access Grant
 Acces grant is rpc value of next forms:
