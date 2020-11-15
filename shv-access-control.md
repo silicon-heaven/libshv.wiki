@@ -8,8 +8,7 @@
       1. if request `shvPath` matches `access-rule`
          1. then `grant` of this role is assigned to RPC request as `AccessGrant` meta-value and it is sent to the client. It is up to the client implementation whether it checks the `accessGrant` or not.
          1. stop searching
-1. If `shvPath` match is not found for any of `role` of any `weight`
-   1. then 'Operation not permitted' RPC error is returned.
+1. 'Operation not permitted' RPC error is returned, because `shvPath` match is not found for any of `role` of any `weight`
 
 ## Access Grant
 Acces grant is rpc value of next forms:
