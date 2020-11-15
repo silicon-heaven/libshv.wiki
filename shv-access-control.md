@@ -18,7 +18,7 @@ Access rule consist of:
 * method-pattern, which might have form:
   1. `method-name`
   1. empty string
-* access-grant, will be explained later in [[Access Grant | #access-grant]]
+* access-grant, will be explained later in [[Access Grant | shv-access-control#access-grant]]
 
 ## Access Grant
 Acces grant is rpc value of next forms:
