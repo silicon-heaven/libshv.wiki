@@ -20,7 +20,7 @@ Access rule consist of:
   1. `` (empty string)
 * access-grant, will be explained later in [[Access Grant | shv-access-control#access-grant]]
 
-Following access rules examples are sorted from most specific to least specific
+Following access rules examples are sorted from most specific to least specific (see `bool AclAccessRule::isMoreSpecificThan(const AclAccessRule &other) const`)
 
 | path pattern | method pattern | note |
 |--------------|----------------|------|
