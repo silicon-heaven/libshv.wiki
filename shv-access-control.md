@@ -3,7 +3,7 @@
 1. Each user has list of roles defined and accessible to shvbroker. Each role has property `weight` of type `int` defined.
 1. Each SHV method defines its `accessLevel` as a number > 0 or string which must be convertible to access level int by node, see method `ShvNode::grantToAccessLevel(...)`. `accessLevel == 0` means no-access.
 1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by weight DESC`. 
-1. Sort roles order by `weight DESC` and 'path-pattern-length DESC' 
+1. Sort roles order by `weight DESC` and `path-pattern-length DESC` 
 1. if request `shvPath` matches some `role` path pattern
    1. then `grant` of this role is assigned to RPC request as `AccessGrant` meta-value and it is sent to the client. It is up to the client implementation whether it checks the `accessGrant` or not.
    1. stop searching
