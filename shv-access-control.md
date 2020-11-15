@@ -25,7 +25,9 @@ Following access rules examples are sorted from most specific to least specific
 | path pattern | method pattern | note |
 |--------------|----------------|------|
 | `foo/bar` | `baz` | exact match |
-| `foo/bar` | `` | exact match in path |
+| `foo` | `baz` | (same specific as abowe) |
+| `foo/bar` | `` | (same specific as abowe) |
+| `foo` | `` | (same specific as abowe) |
 | `foo/bar/**` | `baz` | longer path prefix match, exact method match | 
 | `foo/bar/**` | `` | longer path prefix match, any method | 
 | `foo/**` | `baz` | shorter path prefix match, exact method match |  
