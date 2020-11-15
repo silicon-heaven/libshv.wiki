@@ -17,22 +17,20 @@ Access rule consist of:
   1. `shv-path/**`
 * method-pattern, which might have form:
   1. `method-name`
-  1. empty string
+  1. `` (empty string)
 * access-grant, will be explained later in [[Access Grant | shv-access-control#access-grant]]
 Following access rules examples are sorted from most specific to least specific
 
-| path pattern | method pattern | 
-|--------------|----------------|
-| `foo/bar` | `baz` | 
-| `foo` | `baz` | 
-| `foo/bar/**` | `baz` | 
-| `foo/**` | `baz` | 
-| `**` | `baz` | 
-| `foo/bar` | `` | 
-| `foo` | `` | 
-| `foo/bar/**` | `` | 
-| `foo/**` | `` | 
-| `**` | `` | 
+| path pattern | method pattern | note |
+|--------------|----------------|------|
+| `foo/bar` | `baz` | exact match |
+| `foo/bar` | `` | exact match in path |
+| `foo/bar/**` | `baz` | longer path prefix match, exact method match | 
+| `foo/bar/**` | `` | longer path prefix match, any mathod | 
+| `foo/**` | `baz` | shorter path prefix match, exact method match |  
+| `foo/**` | `` | shorter path prefix match, any mathod |  
+| `**` | `baz` | any path, exact method match |
+| `**` | `` | any path, any mathod |  
 
 ## Access Grant
 Acces grant is rpc value of next forms:
