@@ -16,16 +16,16 @@
 
 ## RpcMessage
 ```
-+--------+--------+------+
-| Length | Format | Data |
-+--------+--------+------+
++--------+----------+------+
+| Length | Protocol | Data |
++--------+----------+------+
 ```
-* `Length` - UInt (in chainpack format without leading `PackingSchema` byte) - length of message excluding `Length`, len(Format) + len(Data)
-* `Format` - UInt (in chainpack format without leading `PackingSchema` byte)
+* `Length` - UInt (in chainpack format without leading `PackingSchema` byte) - length of message excluding `Length`, len(Protocol) + len(Data)
+* `Protocol` - UInt (in chainpack format without leading `PackingSchema` byte)
   * `1` - ChainPack
   * `2` - CPon
   * `3` - JsonRpc, this protocol is deprecated since it DOES NOT support values metadata
-* `Data` - message data packed according to `Format`
+* `Data` - message data packed according to `Protocol`
 
 ## RpcValue
 Very similar to JSON/MessagePack, but each value can have meta information(s) attached. Meta info is of form of dictionary `int_key->RpcValue`, see `MetaIMap` type.
