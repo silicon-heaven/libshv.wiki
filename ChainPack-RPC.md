@@ -1,4 +1,4 @@
-# ChainPack RPC
+# SHV RPC (ChainPack RPC)
 
 * [Well known methods](Well-known-methods)
 * [Service providers](Service-providers)
