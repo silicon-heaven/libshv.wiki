@@ -39,6 +39,8 @@ Use-case: Reading attached nodes of other node
 * `service|:/path` - first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
 * `service@|:/path` - root provider call, do not use in production environment, since root node might change when some broker connectivity is lost
 
+Note: `service|:/path` is not resolved on local broker, use `service/path` instead
+
 #### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
 
