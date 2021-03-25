@@ -6,7 +6,6 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 ### Provider call with relative path
 * `foo@bar~:/path` - `foo` provider on broker with ID `bar` call
 * `foo~:/path` - first up-tree `foo` provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
-* `foo@~:/path` - `foo` provider on root broker call, do not use in production environment, since root node might change when some up-tree broker connectivity is lost
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
@@ -37,7 +36,6 @@ same as relative path, but path is not extended by prepending caller node mount 
 Use-case: Reading attached nodes of other node
 * `service@broker123|:/path` - provider at broker with ID == `broker123` call
 * `service|:/path` - first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
-* `service@|:/path` - root provider call, do not use in production environment, since root node might change when some broker connectivity is lost
 
 Note: `service-foo|:/path` is not resolved on local broker to path `service/path` if the local broker has the `service-foo` mounted. This might seem in-intuitive, but it is consistent with relative path resolving strategy. 
 
