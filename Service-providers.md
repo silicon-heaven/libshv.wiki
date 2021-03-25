@@ -4,9 +4,9 @@ SHV use concept of so called `providers`. Provider can provide values of shv nod
 
 ## Up-tree calls (towards the root)
 ### Provider call with relative path
-* `foo~:/path` - first up-tree `foo` provider call
 * `foo@bar~:/path` - `foo` provider on broker with ID `bar` call
-* `foo@~:/path` - `foo` provider on root broker call
+* `foo~:/path` - first up-tree `foo` provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
+* `foo@~:/path` - `foo` provider on root broker call, do not use in production environment, since root node might change when some up-tree broker connectivity is lost
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
@@ -35,9 +35,9 @@ Each node has right to read/write it's attached nodes. Requests are forwarded to
 same as relative path, but path is not extended by prepending caller node mount path
 
 Use-case: Reading attached nodes of other node
-* `service|:/path` - first upstream provider call
-* `service@broker-id|:/path` - provider with name call
-* `service@|:/path` - root provider call
+* `service@broker123|:/path` - provider at broker with ID == `broker123` call
+* `service|:/path` - first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
+* `service@|:/path` - root provider call, do not use in production environment, since root node might change when some broker connectivity is lost
 
 #### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
