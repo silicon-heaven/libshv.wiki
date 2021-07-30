@@ -51,8 +51,5 @@ If service provider path is absolute, then roles of calling sub-broker are used 
 ## Down-tree calls (DRAFT)
 
 * `foo@bar>:/path/to/the/node` - `foo` provider will be called on first down-tree broker with id == `bar` 
-
-
-### Notes
-1. Slave broker have to somehow translate path from request to it's address space. 
-   * For example:  `history@slave-mpk>:/shv/pol/ols/mpk/tram/sig/zoneA1-predator/anca1` will be processed by `slave-mpk` sub-broker as `history/tram/sig/zoneA1-predator/anca1` because `slave-mpk` broker exports `shv/mpk`
+* Slave broker have to somehow translate path from request to it's address space. 
+  * For example:  `history@slave-mpk>:/shv/pol/ols/mpk/tram/sig/zoneA1-predator/anca1` will be processed by `slave-mpk` sub-broker as `history/tram/sig/zoneA1-predator/anca1` because `slave-mpk` broker exports `shv/mpk`
