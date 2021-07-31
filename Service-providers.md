@@ -49,10 +49,11 @@ Anonymous service providers notes:
   1. `service@~:/path` to resolve the path **excluding** local broker services
 
 ### Notes
-1. Service providers calls without `broker-id` specified can be ambiguous in case that some broker in hierarchy will disconnect from it's parent. This broker becomes to be a new `root`. Client does not recognize this. 
-   * There is one use-case for this. ServiceProviders replicate its sub-tree from master, so it does not matter which one will answer to the RPC request, since responses should be always the same. But I'm still not sure if this feature can be useful. Rather not.
+1. Anonymous service providers calls (without `broker-id` specified) can be ambiguous in case that some service provider in hierarchy will disconnect from its broker. 
+   1. This can be solved if all the brokers on the way will resolve request regardless the service provider is connected or not. Each broker has mount table, so it knows if particular service should be present or not. 
+   1. Other solution is to have `.broker@super-id|:/app/providedServices()` implemented but this moves discovery logic to the client. 
+   1. There is one use-case for this. ServiceProviders replicate its sub-tree from master, so it does not matter which one will answer to the RPC request, since responses should be always the same. But I'm still not sure if this should be enough to introduce **the feature**. Rather not for now.
 1. `broker-id` of first super-broker can be discovered by call: `.broker/app/masterBrokerId()` on current broker. Calling `.broker@master-id|:/app/masterBrokerId()` on discovered broker will return ID of the `master-id` broker master one. 
-1. There is still risk, that particular service provider will be disconnected during up-tree introspection. `.broker@super-id|:/app/providedServices()` can fix this.
 
 ## Down-tree calls (DRAFT)
 
