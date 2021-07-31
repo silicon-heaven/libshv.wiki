@@ -1,11 +1,11 @@
 # Service providers, attached dirs
 
-SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide axtra functionality (nodes, methods) if they are not provided by SHV node itself.
+SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide extra functionality (nodes, methods) if they are not provided by SHV node itself.
 
 ## Up-tree calls (towards the root)
 ### Provider call with relative path
 * `foo@bar~:/path` - `foo` provider on broker with ID `bar` call
-* `foo~:/path` - first up-tree `foo` provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
+* `foo~:/path` - anonymous first up-tree `foo` provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
 
 `path` is extended by caller node mount-path. Broker root node `service` is searched for `path`. If path is not found request is sent to parent broker then to its parent, etc. until it is found.
 
@@ -35,9 +35,12 @@ same as relative path, but path is not extended by prepending caller node mount 
 
 Use-case: Reading attached nodes of other node
 * `service@broker123|:/path` - provider at broker with ID == `broker123` call
-* `service|:/path` - first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
+* `service|:/path` - anonymous first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
 
-Note: `service-foo|:/path` is not resolved on local broker to path `service/path` if the local broker has the `service-foo` mounted. This might seem in-intuitive, but it is consistent with relative path resolving strategy. 
+Anonymous service providers notes:
+* anonymous service provider paths are of form `service~:/path` or `service|:/path`
+* _do not use in production environment, since first up-tree provider might change when some provider connectivity is lost_ warning can be solved if all the brokers on the way will resolve request regardless the service provider is connected or not. Each broker has mount table, so it knows if particular service should be present or not.  
+* anonymous service provider paths are not resolved on local broker, this can be achieved by check if request is coming from client connection or the broker one. If the client wants the local broker service data, the it can use plain absolute path `service/path`
 
 #### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
