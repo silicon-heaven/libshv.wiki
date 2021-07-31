@@ -62,6 +62,6 @@ Anonymous service providers notes:
 
 #### examples
 1. path: `history@mpkbroker>:/shv/pol/ols/mpk/tram/sig/zoneA/anca1`
-1. `mpkbroker` sub-broker is mounted at `shv/pol/ols/mpk`
-1. `mpkbroker` sub-broker exports `shv/mpk`
-1. resolved path on `mpkbroker` sub-broker: `history/mpk/tram/sig/zoneA/anca1`
+   1. `mpkbroker` sub-broker is mounted at `shv/pol/ols/mpk`
+   1. `mpkbroker` sub-broker exports `shv/mpk`
+   1. resolved path on `mpkbroker` sub-broker: `history/mpk/tram/sig/zoneA/anca1`
