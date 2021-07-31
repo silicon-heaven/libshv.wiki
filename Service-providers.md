@@ -59,4 +59,9 @@ Anonymous service providers notes:
 
 * `foo@bar>:/path/to/the/node` - `foo` provider will be called on first down-tree broker with id == `bar` 
 * Slave broker have to somehow translate path from request to it's address space. 
-  * For example:  `history@mpkbroker>:/shv/pol/ols/mpk/tram/sig/zoneA/anca1` will be processed by `mpkbroker` sub-broker as `history/mpk/tram/sig/zoneA/anca1` because `mpkbroker` broker exports `shv/mpk`
+
+#### examples
+1. path: `history@mpkbroker>:/shv/pol/ols/mpk/tram/sig/zoneA/anca1`
+1. `mpkbroker` sub-broker is mounted at `shv/pol/ols/mpk`
+1. `mpkbroker` sub-broker exports `shv/mpk`
+1. resolved path on `mpkbroker` sub-broker: `history/mpk/tram/sig/zoneA/anca1`
