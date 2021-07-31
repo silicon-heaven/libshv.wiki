@@ -37,6 +37,9 @@ Use-case: Reading attached nodes of other node
 * `service@broker123|:/path` - provider at broker with ID == `broker123` call
 * `service|:/path` - anonymous first upstream provider call, do not use in production environment, since first up-tree provider might change when some provider connectivity is lost
 
+#### Access control
+If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
+
 Anonymous service providers notes:
 * anonymous service provider paths are of form `service~:/path` or `service|:/path`
 * _do not use in production environment, since first up-tree provider might change when some provider connectivity is lost_ warning can be solved if all the brokers on the way will resolve request regardless the service provider is connected or not. Each broker has mount table, so it knows if particular service should be present or not. Other solution is to have `.broker@super-id|:/app/providedServices()` implemented. 
@@ -44,9 +47,6 @@ Anonymous service providers notes:
 * there are two forms of anonymous call `service~:/path` and `service@~:/path` with the same meaning. Ono solution can be to use
   1. `service~:/path` to resolve the path **including** local broker services
   1. `service@~:/path` to resolve the path **excluding** local broker services
-
-#### Access control
-If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
 
 ### Notes
 1. Service providers calls without `broker-id` specified can be ambiguous in case that some broker in hierarchy will disconnect from it's parent. This broker becomes to be a new `root`. Client does not recognize this. 
