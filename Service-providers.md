@@ -39,8 +39,8 @@ Use-case: Reading attached nodes of other node
 
 Anonymous service providers notes:
 * anonymous service provider paths are of form `service~:/path` or `service|:/path`
-* _do not use in production environment, since first up-tree provider might change when some provider connectivity is lost_ warning can be solved if all the brokers on the way will resolve request regardless the service provider is connected or not. Each broker has mount table, so it knows if particular service should be present or not.  
-* anonymous service provider paths are not resolved on local broker, this can be achieved by check if request is coming from client connection or the broker one. If the client wants the local broker service data, the it can use plain absolute path `service/path`
+* _do not use in production environment, since first up-tree provider might change when some provider connectivity is lost_ warning can be solved if all the brokers on the way will resolve request regardless the service provider is connected or not. Each broker has mount table, so it knows if particular service should be present or not. Other solution is to have `.broker@super-id|:/app/providedServices()` implemented. 
+* anonymous service provider paths **are resolved on local broker**, in other case relative calls cannot be used on local broker. This is unwanted behavior in some cases. This unclear point is next reason why anonymous SP are deprecated.
 
 #### Access control
 If service provider path is absolute, then roles of calling sub-broker are used to resolve access rights.
@@ -55,4 +55,4 @@ If service provider path is absolute, then roles of calling sub-broker are used 
 
 * `foo@bar>:/path/to/the/node` - `foo` provider will be called on first down-tree broker with id == `bar` 
 * Slave broker have to somehow translate path from request to it's address space. 
-  * For example:  `history@slave-mpk>:/shv/pol/ols/mpk/tram/sig/zoneA1-predator/anca1` will be processed by `slave-mpk` sub-broker as `history/tram/sig/zoneA1-predator/anca1` because `slave-mpk` broker exports `shv/mpk`
+  * For example:  `history@mpkbroker>:/shv/pol/ols/mpk/tram/sig/zoneA/anca1` will be processed by `mpkbroker` sub-broker as `history/mpk/tram/sig/zoneA/anca1` because `mpkbroker` broker exports `shv/mpk`
