@@ -47,7 +47,7 @@ If service provider path is absolute, then roles of calling sub-broker are used 
    1. There is one use-case for this. ServiceProviders replicate its sub-tree from master, so it does not matter which one will answer to the RPC request, since responses should be always the same. But I'm still not sure if this should be enough to introduce **the feature**. Rather not for now.
 1. `broker-id` of first super-broker can be discovered by call: `.broker/app/masterBrokerId()` on current broker. Calling `.broker@master-id|:/app/masterBrokerId()` on discovered broker will return ID of the `master-id` broker master one. 
 
-## Down-tree calls (DRAFT)
+## Down-tree calls
 
 * `foo@bar>:/path/to/the/node` - `foo` provider will be called on first down-tree broker with id == `bar` 
 * Slave broker have to somehow translate path from request to it's address space. 
