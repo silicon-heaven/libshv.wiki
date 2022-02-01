@@ -60,7 +60,7 @@ Wireshark files with captured communication:
       * `empty` - no parameter
   * `<1:1,8:17>i{2:{"nonce":"1429255113"}}` is RPC response since meta-data does not contain `method` key `10`:
     * meta part
-      * `1:1` - `MetattypeId: ChainPackRpcMessage` https://github.com/silicon-heaven/libshv/blob/f54e19d9e922d0c0d161b96008c3607746326d04/libshvchainpack/src/chainpack/metatypes.h#L90
+      * `1:1` - `MetaTypeId: ChainPackRpcMessage` https://github.com/silicon-heaven/libshv/blob/f54e19d9e922d0c0d161b96008c3607746326d04/libshvchainpack/src/chainpack/metatypes.h#L90
       * `8:17` - `requestId: 17`, actualy response to request with id == 17
     * data part
       * `i{2:{"nonce":"1429255113"}}` - RPC call result == `{"nonce":"1429255113"}`
