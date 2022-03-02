@@ -43,9 +43,10 @@ client calls method `ping` on node `.broker/app` as its heart-beat. Is server do
 ## ls
 list node children
 
-`ls()` or `ls(node_id_pattern)` or `ls("", attributes)` or `ls(node_id_pattern, attributes)`
+`ls()` or `ls(["", attributes])`
 
-* node_id_pattern: currently supported are `empty string` to list all children or `node_id` to call methods on particular node or discover if node exists
+API is prepared to extend command to `ls(node_id_pattern)` or `ls([node_id_pattern, attributes])`
+
 * attributes: bitfield of method attribute values to return. Currently supported attributes:
   1. `HasChildren` = 1 << 0 with return values
      * true - children exist
@@ -57,11 +58,11 @@ list node children
 ## dir
 list node methods
 
-`dir()` or `dir(method_name_pattern)` or `dir([method_pattern, attributes])`
+`dir()` or `dir(method_name)` or `dir([method_name, attributes])`
 
 Calling `dir()` is the same as calling `dir(["", 0])`
 
-* `method_name_pattern`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method or discover if method with `method_name` exists
+* `method_name`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method or discover if method with `method_name` exists
 * `attributes`: bitfield of method attribute values to return. Currently supported attributes:
   1. `Signature` = 1 << 0
   1. `Flags` = 1 << 1 
