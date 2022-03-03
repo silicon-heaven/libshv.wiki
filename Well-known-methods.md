@@ -43,9 +43,7 @@ client calls method `ping` on node `.broker/app` as its heart-beat. Is server do
 ## ls
 list node children
 
-`ls()` or `ls(["", attributes])`
-
-API is prepared to extend command to `ls(node_id_pattern)` or `ls([node_id_pattern, attributes])`
+`ls()` or `ls(["", attributes])` or `ls(["dirname", attributes])`
 
 **attributes:** bitfield of method attribute values to return. Currently supported attributes:
   1. `HasChildren` = 1 << 0 with return values
