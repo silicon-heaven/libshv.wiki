@@ -56,8 +56,8 @@ API is prepared to extend command to `ls(node_id_pattern)` or `ls([node_id_patte
 **return:** `[[node_id_1 , ret_1, ..., ret_n], ..., [node_id_n , ret_1, ..., ret_n]]`
 
 **example:**
-* `["foo", "bar", "baz"]`
-* `[["foo", true], ["bar", false], ["baz", null]]`
+* `ls()` -> `["foo", "bar", "baz"]`
+* `ls("", 1)` -> `[["foo", true], ["bar", false], ["baz", null]]`
 
 ## dir
 list node methods
