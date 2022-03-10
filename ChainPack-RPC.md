@@ -322,7 +322,7 @@ Defined ChainPackRpc message keys (`rpcmessage.h`):
 struct Tag { enum Enum {RequestId = 8, Destination = 9, Method = 10};};
 struct Key { enum Enum {Params = 1, Result, Error, ErrorCode, ErrorMessage, MAX};};
 ```
-example:
+### examples:
 
 RpcRequest Id=123, method="foo", params = {"a": 45, "b":  "bar", "c": [1,2,3]}
 ```
@@ -330,10 +330,14 @@ RpcRequest Id=123, method="foo", params = {"a": 45, "b":  "bar", "c": [1,2,3]}
 10000001|00000001|10001111|00000011|00000001|10000110|01111011|00000010|10001011|00000011|01100110|01101111|01101111|00000011|10001110|00000011|00000001|01100001|01101101|00000001|01100010|10001011|00000011|01100010|01100001|01110010|00000001|01100011|10001101|00000011|01000001|01000010|01000011
 ```
 
-RpcResponse Id=123, result=42
+RpcResponse SUCCESS result=42
 ```
 <8:123>i{2:42u}
 10000001|00000001|10001111|00000010|00000001|10000110|01111011|00000100|00101010
+```
+RpcResponse ERROR error_code=8, error_message="Method: 'foo' doesn't exist"
+```
+<8:123>i{3:i{1:8,2:"Method: 'foo' doesn't exist"}}
 ```
 
 #### Examples
