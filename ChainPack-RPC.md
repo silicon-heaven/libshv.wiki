@@ -5,6 +5,7 @@
 * [Unified SHV log format](unified-shv-log-format)
 * [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
+* [RPC calls with compressed payload (DRAFT)](rpc-calls-with-compressed-payload)
 
 ## Connectors
 * C - `malloc()` free implementation
