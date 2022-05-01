@@ -2,7 +2,7 @@
 Superset of JSON with following extensions:
 * String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `CR`, `LF`, `0`. Supported escape sequences are `\0`, `\b`, `f`, `\n`, `\r`, `\t`. Octal, hexadecimal and unicode `\xHH` and `\uHHHH` sequences are not supported yet.
 * Blob
-  * Escaped - `b"..."` values `0x00 - 0x1f` and `0x7f - 0xff` are stored as escape sequence `\hh`, `\` as `\\`, other values as ASCII `b"ab\31"` is the same as `b"ab1"`
+  * Escaped - `b"..."` values `0x00 - 0x1f` and `0x7f - 0xff` are stored as escape sequence `\hh`, `\` as `\\`, `"` as `\"`, `TAB` as `\t`, `CR` as `\r`, `LF` as `\n`, other values as ASCII `b"ab\31"` is the same as `b"ab1"`
   * Hex - `x"..."` char values are saved as hh, for example `"ab1"` is coded as `x"616231"` 
 * MetaMap - `< int_key: val1 , "string_key": val2, ...  >` with Int or String keys, example `<3:42u, "foo":"bar">`
 * IMap - `i{ key: val , ... }`, map with int keys, example `i{3:42u, 4:"abc"}`
