@@ -25,7 +25,7 @@
 * `Length` - UInt (in chainpack format without leading `PackingSchema` byte) - length of message excluding `Length`, len(Protocol) + len(Data)
 * `Protocol` - UInt (in chainpack format without leading `PackingSchema` byte)
   * `1` - ChainPack
-  * `2` - Cpon
+  * `2` - [Cpon](cpon)
   * `3` - JsonRpc, this protocol is deprecated since it DOES NOT support values metadata
 * `Data` - message data packed according to `Protocol`
 
