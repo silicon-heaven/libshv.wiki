@@ -43,7 +43,7 @@ all formats are convertible each to the other without information loss with only
 ## CPON ChainPack Object Notation
 Superset of JSON with following extensions:
 
-* String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `CR`, `LF`, `0`. Supported escape sequences are `\0`, `\b`, 'f', `\n`, `\r`, `\t`. Octal, hexadecimal and unicode `\xHH` and `\uHHHH` sequences are not supported yet.
+* String - C-escaped Utf8 encoded string, can contain any char except of `"`, `\`, `TAB`, `CR`, `LF`, `0`. Supported escape sequences are `\0`, `\b`, `f`, `\n`, `\r`, `\t`. Octal, hexadecimal and unicode `\xHH` and `\uHHHH` sequences are not supported yet.
 * MetaMap - `< int_key: val1 , "string_key": val2, ...  >` with Int or String keys, example `<3:42u, "foo":"bar">`
 * IMap - `i{ key: val , ... }`, map with int keys, example `i{3:42u, 4:"abc"}`
 * hexadecimal notation for int is supported, example: `0x20`, `0x40u`
