@@ -36,7 +36,7 @@ There are more types than JSON offers, like DateTime or Decimal.
 
 `RpcValue` can be packed in following formats:
 * ChainPack - binary
-* Cpon - textual
+* [Cpon](cpon) - textual
 * JSON - for compatibility with JSON parsers
 
 all formats are convertible each to the other without information loss with only one exception. JSON unicode text is not supported currently.
