@@ -7,7 +7,7 @@ Superset of JSON with following extensions:
 * UInt - u suffix, example `123u` is `UInt(123)`
 * Decimal - floating point numbers with decimal point `.` or in exponential format, example: `123.45`, `12345e-2`. Decimals are not converted to double, the are stored as mantisa + exponent instead without loose of precision. For example 1.1 is stored as pair (11,-1) 
 * DateTime - d prefix, example `d"2017-05-03T15:52:31.123"`
-* C style comments are supported, for example `[1,/*2,*/3]` means `[1,2]`
+* C style comments are supported, for example `[1,/*2,*/3]` means `[1,3]`
 * List and Map fields can be delimited by any white-space character including new line, ie. `[1 2 3]` means `[1,2,3]`
 * List and Map fields can have delimiter `,` after last item like: `[1,2,3,]`
  
