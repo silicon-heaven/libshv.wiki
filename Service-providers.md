@@ -1,4 +1,4 @@
-# Service providers, attached dirs
+# Service providers, attached dirs (deprecated)
 
 SHV use concept of so called `providers`. Provider can provide values of shv node/device which are not known to node, but has strong relationship to it, for example: history, configuration, visualization, etc. Provider can attach dir to SHV node to provide extra functionality (nodes, methods) if they are not provided by SHV node itself.
 
