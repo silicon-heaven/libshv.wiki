@@ -62,12 +62,12 @@ list node methods
 
 `dir()` or `dir("method_name")` or `dir([method_name, attributes])`
 
-* calling `dir()` is the same as calling `dir([""])`
-* calling `dir("method")` is the same as calling `dir(["method"])`
+* calling `dir()` is the same as calling `dir([""])` is the same as calling `dir(["", 0])`
+* calling `dir("method")` is the same as calling `dir(["method"])` is the same as calling `dir(["method", 0])`
 
-* `method_name`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method `dir("method_name")` or discover if method with `method_name` exists `dir(["method_name", 0])`
+* `method_name`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method `dir(["method_name", 127])` or `dir(["method_name", []])` or discover if method with `method_name` exists `dir("method_name")`
 * `attributes`
-  * `number` - bitfield of method attribute values to return. 
+  * `parameter missing or number` - bitfield of method attribute values to return. 
     * Supported attributes:
       1. `Signature` = 1 << 0
       1. `Flags` = 1 << 1 
@@ -75,7 +75,7 @@ list node methods
       1. `Description` = 1 << 3
       1. `Tags` = 1 << 4
     * Returns: `[[method_1 , attr_val_1, ..., attr_val_n], ..., [node_id_n , attr_val_1, ..., attr_val_n]]` 
-  * `parameter missing or not-number` - all the attributes are returned as dictionary 
+  * `not-number` - all the attributes are returned as dictionary 
     * Returns: `[{"name": "method_1", "signature": "attr_val_0" , "flags": flags_bits , "description": "attr_val_3", ...}, ...]` 
 
 `Flags`:
