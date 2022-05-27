@@ -74,7 +74,10 @@ Calling `dir()` is the same as calling `dir(["", 0])`
 
 `Flags`:
   1. `IsSignal` = 1 << 0
-
+  1. `IsGetter` = 1 << 1
+  1. `IsSetter` = 1 << 2
+  1. `LargeResultHint` = 1 << 3,
+			
 ## get
 get node value
 
