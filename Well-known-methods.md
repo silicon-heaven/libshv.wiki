@@ -60,17 +60,23 @@ list node children
 ## dir
 list node methods
 
-`dir()` or `dir(method_name)` or `dir([method_name, attributes])`
+`dir()` or `dir("method_name")` or `dir([method_name, attributes])` or `dir([method_name, {}])`
 
-Calling `dir()` is the same as calling `dir(["", 0])`
+* calling `dir()` is the same as calling `dir(["", 0])`
+* calling `dir("method")` is the same as calling `dir(["method", 0])`
 
 * `method_name`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method or discover if method with `method_name` exists
-* `attributes`: bitfield of method attribute values to return. Currently supported attributes:
-  1. `Signature` = 1 << 0
-  1. `Flags` = 1 << 1 
-  1. `AccessGrant` = 1 << 2 
-  1. `Description` = 1 << 3 
-* return: `[[method_1 , attr_val_1, ..., attr_val_n], ..., [node_id_n , attr_val_1, ..., attr_val_n]]`
+* `attributes`
+  * bitfield of method attribute values to return. 
+    * Supported attributes:
+      1. `Signature` = 1 << 0
+      1. `Flags` = 1 << 1 
+      1. `AccessGrant` = 1 << 2 
+      1. `Description` = 1 << 3
+      1. `Tags` = 1 << 4
+    * Returns: `[[method_1 , attr_val_1, ..., attr_val_n], ..., [node_id_n , attr_val_1, ..., attr_val_n]]` 
+  * `{}` empty map - all the attributes are returned as dictionary 
+    * Returns: `[{"name": "method_1" , "description": "attr_val_3", ...}], ...]` 
 
 `Flags`:
   1. `IsSignal` = 1 << 0
