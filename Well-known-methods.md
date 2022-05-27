@@ -76,7 +76,7 @@ list node methods
       1. `Tags` = 1 << 4
     * Returns: `[[method_1 , attr_val_1, ..., attr_val_n], ..., [node_id_n , attr_val_1, ..., attr_val_n]]` 
   * `{}` empty map - all the attributes are returned as dictionary 
-    * Returns: `[{"name": "method_1" , "description": "attr_val_3", ...}], ...]` 
+    * Returns: `[{"name": "method_1", "signature": "attr_val_0" , "flags": "attr_val_1" , "description": "attr_val_3", ...}, ...]` 
 
 `Flags`:
   1. `IsSignal` = 1 << 0
