@@ -2,31 +2,7 @@
 
 ## getLog
 
-`getLog({"since": dt1, "until": dt2, ... })`
-
-```cpp
-struct SHVIOTQT_DECL_EXPORT ShvJournalGetLogParams
-{
-	shv::chainpack::RpcValue::DateTime since;
-	shv::chainpack::RpcValue::DateTime until;
-	/// '*' and '**' wild-cards are supported
-	/// '*' stands for single path segment, shv/pol/*/discon match shv/pol/ols/discon but not shv/pol/ols/depot/discon
-	/// '**' stands for zero or more path segments, shv/pol/**/discon matches shv/pol/discon, shv/pol/ols/discon, shv/pol/ols/depot/discon
-	std::string pathPattern;
-	enum class HeaderOptions : unsigned {
-		BasicInfo = 1 << 0,
-		FileldInfo = 1 << 1,
-		TypeInfo = 1 << 2,
-		PathsDict = 1 << 3,
-	};
-	unsigned headerOptions = static_cast<unsigned>(HeaderOptions::BasicInfo);
-	int maxRecordCount = 1000;
-	bool withSnapshot = false;
-
-	ShvJournalGetLogParams() {}
-	ShvJournalGetLogParams(const shv::chainpack::RpcValue &opts);
-};
-```
+`getLog({"since": dt1|"last", "until": dt2|null, "withSnapshot": true|false })`
 
 ## Unified SHV log format
 
@@ -36,9 +12,8 @@ Example:
 ```
 <
 	"dateTime":d"1970-01-11T18:51:47.232Z",
-	"logVersion":1,
+	"logVersion":3,
 	"params":{
-		"headerOptions":15u,    
 		"maxRecordCount":1000,    
 		"since":d"2018-10-01T10:20:30Z",
 		"withSnapshot":false
@@ -48,83 +23,14 @@ Example:
 	},
 	"fields":[
 		{"name": "timestamp"},
+		{"name": "orig_timestamp"},
 		{"name": "path"},
 		{"name": "value"},
 	],
-	"typeInfo": {
-		"types" {
-			"Status": {
-				"type": "BitField",
-				"fields": [
-					{"name": "PosOff", "value": 0}, 
-					{"name": "PosOn", "value": 1}, 
-					{"name": "PosMiddle", "value": 2}, 
-					{"name": "PosError", "value": 3}, 
-					{"name": "BatteryLow", "value": 4}, 
-					{"name": "BatteryHigh", "value": 5}, 
-					{"name": "DoorOpenCabinet", "value": 6}, 
-					{"name": "DoorOpenMotor", "value": 7}, 
-					{"name": "ModeAuto", "value": 8}, 
-					{"name": "ModeRemote", "value": 9}, 
-					{"name": "ModeService", "value": 10}, 
-					{"name": "MainSwitch", "value": 11},
-				],
-				"description":"status of something"
-			},	
-			"VehicleDir": {
-				"type": "Enum",
-				"fields": [
-					{"name": "Left", "value": 0},
-					{"name": "Right", "value": 1},
-				]
-			},
-			"ShortTime": {
-				"type": "UInt",
-				"description":"uint16_t timer incrementing every msec with wrap-around"
-			},
-			"AncaData": {
-				"type": "List",
-				"fields": [
-					{"name": "shortTime", "type": "ShortTime"},
-					{"name": "voltage", "type": "Int"},
-					{"name": "current", "type": "Int"},
-					{"name": "power", "type": "Int"},
-				]
-			},
-			"VTKEventData":{
-				"type": "IMap",
-				"fields": [
-					{
-						"name": "vehicleDir", 
-						"value": 1,
-						"type": "VehicleDir",
-					},
-					{
-						"name": "VehicleID", 
-						"value": 2,
-						"type": "Int",
-						"description":"Tram number"
-					},
-				],
-				"description":"VTK event data"
-			},
-		},
-		"paths":{
-			"status": {"type": "Status"},
-			"tramInfo1":{
-				"type": "VTKEventData",
-				"description":"VTK event data"
-			},
-			"tramInfo2":{
-				"type": "VTKEventData",
-				"description":"VTK event data"
-			},
-		},
-	}
 >
 [
-	[d"1970-01-11T15:38:50.104Z", "status", 2u],
-	[d"1970-01-11T18:51:37.987Z", "status", 1u]
+	[d"2022-01-11T15:38:50.104Z", , "status", 2u],
+	[d"2022-01-11T18:51:37.987Z", d"1970-01-01T18:51:37.987Z", "status", 1u]
 ]
 ```
 
@@ -136,10 +42,10 @@ One possible device log format implementation to support the `Unified SHV log fo
 * Every entry is one line terminated by `\n`
 * Fields in line are separated by `\t`
 * Minimal fields are:
-  1. timestamp - monotonic timestamp with format `yyyy-mm-ddThh:MM:ss.zzz`
-  1. uptime - number of seconds since device boot, this information is necessary to reconstruct `timestamp` in rows where device system time wasn't in sync with NTP
-  1. path - string
-  1. value - `Cpon` coded logged value for `path` 
+  1. `timestamp` - monotonic timestamp with format `yyyy-mm-ddThh:MM:ss.zzz`
+  1. `orig_timestamp` - `timestamp` MUST be monotonic, if the device tries to log with timestamp lower than the last record one, then `timestamp` is adjusted to be monotonic and original timestamp is saved as `orig_timestamp`. This information is necessary to reconstruct `timestamp` in rows where device system time wasn't in sync with NTP
+  1. `path` - string
+  1. `value` - `Cpon` coded logged value for `path` 
 
 Notes:
 1. It is a device responsibility to ensure monotonic `timestamp`. When device boots, it have to read last log entry and remember recently logged `timestamp`. If device time after reboot is lover than recent TS, it have to log new events with the `recent timestamp`. Even if new timestamps will not be correct, they can be reconstructed later on, when device will connect to internet and sync system time with NTP, using `uptime` value.
@@ -153,12 +59,12 @@ Notes:
 
 log file example
 ```
-1970-01-11T15:38:50.104Z--->123456--->status--->2u--->52345u--->chng
-1970-01-11T18:51:37.987Z--->123457--->status--->1u--->12345u--->fastchng
+2022-01-11T15:38:50.104Z--->123456--->status--->2u--->52345u--->chng
+2022-01-11T18:51:37.987Z--->1970-01-01T00:01:37.987Z--->status--->1u--->12345u--->fastchng
 ```
 Columns:
 1. monotonic timestamp
-1. boottime
+1. original timestamp (if monotonicity is broken)
 1. shv/path
 1. value
 1. short-time - uint16_t number of miliseconds reported by device without RTC
