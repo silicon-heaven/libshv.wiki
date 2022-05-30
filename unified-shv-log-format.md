@@ -11,7 +11,7 @@ Unified log format is used when it is retrieved from any SHV device.
 Example:
 ```
 <
-	"dateTime":d"1970-01-11T18:51:47.232Z",
+	"dateTime":d"2018-10-01T14:51:47.232+02",
 	"logVersion":3,
 	"params":{
 		"maxRecordCount":1000,    
