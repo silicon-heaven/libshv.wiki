@@ -12,6 +12,10 @@
 
 ## Access rule
 Access rule consist of:
+* service, which might have form:
+  1. `` - NO service
+  1. `*` - ANY service
+  1. `service-name` - ONE service
 * path-pattern, which might have form:
   1. `shv-path`
   1. `shv-path/**`
