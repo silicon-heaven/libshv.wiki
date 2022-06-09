@@ -27,24 +27,24 @@ Access rule consist of:
 
 Following access rules examples are sorted from most specific to least specific (see `bool AclAccessRule::isMoreSpecificThan(const AclAccessRule &other) const`)
 
-1. ONE service is more specific than SOME or ANY service regardless of path or method
-1. NO service is more specific than ANY service
-1. Exact path is more specific than path with wild-card
-1. If the paths are the same specific then more specific is one with method set
+Path precedence:
+1. Exact path with method
+1. Exact path without method
+1. Longest path prefix with method
+1. Longest path prefix without method
 
-| spec.  | service | path pattern | method pattern | note |
-|--------|---------|--------------|----------------|------|
-|        |         | `foo/bar`    | `baz` | exact match |
-|        |         | `foo`        | `baz` | (same specific as above) |
-|        |         | `foo/bar`    | ` ` | (same specific as above) |
-|        |         | `foo`        | ` ` | (same specific as above) |
-|        |         | `foo/bar/**` | `baz` | longer path prefix match, exact method match | 
-|        |         | `foo/bar/**` | ` ` | longer path prefix match, any method | 
-|        |         | `bar/baz/**` | ` ` | (same specific as above, same path-pattern length) | 
-|        |         | `foo/**`     | `baz` | shorter path prefix match, exact method match |  
-|        |         | `foo/**`     | ` ` | shorter path prefix match, any method |  
-|        |         | `**`         | `baz` | any path, exact method match |
-|        |         | `**`         | ` ` | any path, any method |  
+| path         | method | note |
+|--------------|--------|------|
+| `foo/bar`    | `baz`  | exact match |
+| `foo`        | `baz`  | (same specific as above) |
+| `foo/bar`    |        | (same specific as above) |
+| `foo`        |        | (same specific as above) |
+| `foo/bar/**` | `baz`  | longest path prefix match, exact method match | 
+| `foo/**`     | `baz`  | shorter path prefix match, exact method match |  
+| `**`         | `baz`  | any path, exact method match |
+| `foo/bar/**` |        | longer path prefix match, any method | 
+| `foo/**`     |        | shorter path prefix match, any method |  
+| `**`         |        | any path, any method |  
 
 ## Access Grant
 Acces grant is rpc value of next forms:
