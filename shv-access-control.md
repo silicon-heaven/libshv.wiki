@@ -13,6 +13,10 @@
 
 ## Access rule
 Access rule consist of:
+* service-pattern, which might have form:
+  1. ` ` - NONE
+  1. `**` - ANY
+  1. `service-name` - SOME
 * path-pattern, which might have form:
   1. `shv-path`
   1. `shv-path/**`
@@ -22,6 +26,11 @@ Access rule consist of:
 * access-grant, will be explained later in [[Access Grant | shv-access-control#access-grant]]
 
 Following access rules examples are sorted from most specific to least specific (see `bool AclAccessRule::isMoreSpecificThan(const AclAccessRule &other) const`)
+
+Service precedence:
+1. SOME service
+1. NO service
+1. ANY service
 
 Path precedence:
 1. Exact path with method
@@ -41,6 +50,16 @@ Path precedence:
 | `foo/bar/**` |        | longer path prefix match, any method | 
 | `foo/**`     |        | shorter path prefix match, any method |  
 | `**`         |        | any path, any method |  
+
+### Access rules precedence by most-specific  will be changed to order-of-definition in future versions
+1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by weight DESC`. 
+1. For `role` in roles sorted by `weight`, greatest first 
+   1. For `access-rule` in acces-rules for `role` **sorted by natural order of rules definition** 
+      1. if request `shvPath` matches `access-rule`
+         1. then `grant` of this role is **added to `AccessGrant` meta-value**
+         1. if `access-rule` is not marked as `sticky` then break
+1. If `AccessGrant` is empty '_Operation not permitted_' RPC error is returned, because `shvPath` match is not found for any of `role` of any `weight`
+1. `AccessGrant` is assigned to RPC request as `AccessGrant` meta-value and it is sent to the client. It is up to the client implementation whether it checks the `accessGrant` or not.
 
 ## Access Grant
 Acces grant is rpc value of next forms:
