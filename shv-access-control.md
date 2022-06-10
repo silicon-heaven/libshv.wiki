@@ -27,10 +27,10 @@ Access rule consist of:
 
 Following access rules examples are sorted from most specific to least specific (see `bool AclAccessRule::isMoreSpecificThan(const AclAccessRule &other) const`)
 
-Service precedence:
+Service precedence: 
 1. SOME service
-1. NO service
 1. ANY service
+1. NO service
 
 Path precedence:
 1. Exact path with method
