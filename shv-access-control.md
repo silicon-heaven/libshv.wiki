@@ -13,7 +13,7 @@
 
 ## Access rule
 Access rule consist of:
-* service-pattern, which might have form:
+* service-pattern, used for experimental service down-tree calls only, which might have form:
   1. ` ` - NONE
   1. `**` - ANY
   1. `service-name` - SOME
