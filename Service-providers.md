@@ -57,3 +57,5 @@ If service provider path is absolute, then roles of calling sub-broker are used 
    1. `mpkbroker` sub-broker is mounted at `shv/pol/ols/mpk`
    1. `mpkbroker` sub-broker exports `shv/mpk`
    1. resolved path on `mpkbroker` sub-broker: `history/mpk/tram/sig/zoneA/anca1`
+
+Down-tree calls might be replaced by `.local` virtual directory in future
