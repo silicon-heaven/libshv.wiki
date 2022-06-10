@@ -52,6 +52,9 @@ Path precedence:
 | `**`         |        | any path, any method |  
 
 ### Access rules precedence by most-specific  will be changed to order-of-definition in future versions
+
+This way we can use any path pattern like `**/PME/**` because we do not have to define path specificity level.
+
 1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by weight DESC`. 
 1. For `role` in roles sorted by `weight`, greatest first 
    1. For `access-rule` in acces-rules for `role` **sorted by natural order of rules definition** 
