@@ -75,7 +75,7 @@ list node methods
       1. `Description` = 1 << 3
       1. `Tags` = 1 << 4
     * Returns: `[[method_1 , attr_val_1, ..., attr_val_n], ..., [node_id_n , attr_val_1, ..., attr_val_n]]` 
-  * `not-number` - all the attributes are returned as dictionary 
+  * `not-number` or `127` - all the attributes are returned as dictionary. Parameter `127` is ambiguous and it is preferred to return list of maps, however some legacy clients may support list of lists only.  
     * Returns: `[{"name": "method_1", "signature": "attr_val_0" , "flags": flags_bits , "description": "attr_val_3", ...}, ...]` 
 
 `Flags`:
