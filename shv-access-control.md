@@ -55,14 +55,13 @@ Path precedence:
 
 This way we can use any path pattern like `**/PME/**` because we do not have to define path specificity level.
 
-1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by weight DESC`. 
-1. For `role` in roles sorted by `weight`, greatest first 
-   1. For `access-rule` in acces-rules for `role` **sorted by natural order of rules definition** 
-      1. if request `shvPath` matches `access-rule`
-         1. then `grant` of this role is **added to `AccessGrant` meta-value**
-         1. if `access-rule` is not marked as `sticky` then break
-1. If `AccessGrant` is empty '_Operation not permitted_' RPC error is returned, because `shvPath` match is not found for any of `role` of any `weight`
-1. `AccessGrant` is assigned to RPC request as `AccessGrant` meta-value and it is sent to the client. It is up to the client implementation whether it checks the `accessGrant` or not.
+1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by order of definition in users roles list, for example `["userAdmin", "support"]`. 
+1. For `access-rule` in acces-rules for `role` **sorted by natural order of rules definition** 
+   1. if request `shvPath` matches `access-rule` then `acces-grant` is read
+      1. if `access-grant` is in form `jmp role-name`, note that this is not valid Cpon, then searching continues in access table for role `role-name`
+      1. else `access-grant` is added to `access-grant-list`
+1. If `access-grant-list` is empty '_Operation not permitted_' RPC error is returned, because `shvPath` match is not found.
+1. `access-grant-list` is assigned to RPC request as `accessGrant` meta-value and it is sent to the client. It is up to the client implementation whether it checks the `accessGrant` or not. If `access-grant-list` size == 1, then `accessGrant = access-grant-list[0]`
 
 ## Access Grant
 Acces grant is rpc value of next forms:
