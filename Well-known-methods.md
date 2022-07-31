@@ -43,8 +43,8 @@ client calls method `ping` on node `.broker/app` as its heart-beat. Is server do
 ## ls
 list node children
 
-`ls()` or `ls(["", attributes])` or `ls(["dirname", attributes])`
-
+`ls()` or `ls(["", attributes])` or `ls(["dirname", attributes])` or `ls({ parameter map })`
+### ls with param list
 **attributes:** bitfield of method attribute values to return. Currently supported attributes:
   1. `HasChildren` = 1 << 0 with return values
      * true - children exist
@@ -56,6 +56,13 @@ list node children
 **example:**
 * `ls()` -> `["foo", "bar", "baz"]`
 * `ls("", 1)` -> `[["foo", true], ["bar", false], ["baz", null]]`
+
+### ls with param map (optional)
+parameters defined:
+* `size` - return file size - default: false
+* `ctime` - return creation time - default: false
+* `dirs` - include dirs in result - default: true
+* `files` - include files in result - default: true
 
 ## dir
 list node methods
