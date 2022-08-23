@@ -69,7 +69,7 @@ list node methods
 * `attributes`
   * `parameter missing or number` - bitfield of method attribute values to return. 
     * Supported attributes:
-      1. `Signature` = 1 << 0
+      1. `Signature` = 1 << 0, `enum class Signature {VoidVoid = 0, VoidParam, RetVoid, RetParam};`
       1. `Flags` = 1 << 1 
       1. `AccessGrant` = 1 << 2 
       1. `Description` = 1 << 3
