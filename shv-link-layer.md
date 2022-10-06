@@ -1,5 +1,15 @@
 # SHV link layer
 
+- [SHV link layer](#shv-link-layer)
+  * [TCP/IP](#tcp-ip)
+  * [CAN-FD](#can-fd)
+    + [CAN ID structure](#can-id-structure)
+    + [Frames](#frames)
+      - [NTF](#ntf)
+    + [MSG_START](#msg-start)
+    + [MSG_PART](#msg-part)
+    + [MSG_END](#msg-end)
+
 ## TCP/IP
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on client or server side and whole communication is reestablished again.
 
@@ -73,4 +83,31 @@ Every notification must fit into one frame (64B)
 | 16 bit CRC |
 +------------+
 ```
-
+## USB HID
+HID profile supports Control and Interrupt messages only. The message ones are used.
+### Frames
+#### NTF
+Every notification must fit into one frame (up to 1024B for full speed USB2)
+```
++---+---+----------------+ +------------------------+
+| 0 | 0 | 6 bit reserved | | 0 - 1023 bytes payload |
++---+---+----------------+ +------------------------+
+```
+#### MSG_START
+```
++---+---+----------------+ +------------------------+
+| 0 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
++---+---+----------------+ +------------------------+
+```
+#### MSG_PART
+```
++---+---+----------------+ +------------------------+
+| 1 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
++---+---+----------------+ +------------------------+
+```
+#### MSG_END
+```
++---+---+----------------+ +---------------+
+| 1 | 0 | 6 bit reserved | | 2 bytes CRC32 |
++---+---+----------------+ +---------------+
+```
