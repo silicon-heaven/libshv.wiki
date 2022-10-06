@@ -6,7 +6,7 @@
   * [Frames](#frames)
 - [USB HID](#usb-hid)
 - [RS485 Fatek](#rs485-fatek)
-- [RS232 without control signal wires (just Tx/Rx)](#rs232-without-control-signal-wires--just-tx-rx-)
+- [Bare bones RS232](#bare-bones-rs232)
 - [UDP](#udp)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
@@ -125,7 +125,8 @@ MFM_END
 * Max payload length is 127B
 * If the message sent to slave is RPC request then the response data must be send in immediate Fatek response to this message. If the slave cannot create the response as quickly, then it must be polled using `PING` command.   
 
-## RS232 without control signal wires (just Tx/Rx)
+## Bare bones RS232
+RS232 without control signal wires (just Tx/Rx)
 ```
 +-----+--------+------+-------+
 | STX | length | data | CRC32 |
