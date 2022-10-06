@@ -4,16 +4,7 @@
 - [CAN-FD](#can-fd)
   * [CAN ID structure](#can-id-structure)
   * [Frames](#frames)
-    + [NTF](#ntf)
-  * [MSG_START](#msg-start)
-  * [MSG_PART](#msg-part)
-  * [MSG_END](#msg-end)
 - [USB HID](#usb-hid)
-  * [Frames](#frames-1)
-    + [NTF](#ntf-1)
-    + [MSG_START](#msg-start-1)
-    + [MSG_PART](#msg-part-1)
-    + [MSG_END](#msg-end-1)
 - [RS485 Fatek](#rs485-fatek)
 - [RS232](#rs232)
 - [UDP](#udp)
@@ -39,9 +30,9 @@ MSG_END | 2 | Last frame of message containing checksum
 ```
 Destination device address is `0xFF` for NTF ???
 ### Frames
-#### NTF
-Every notification must fit into one frame (64B)
 ```
+NTF
+Every notification must fit into one frame (64B)
 +---+---+---+---------------------------+
 | 0 | 0 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -51,10 +42,8 @@ Every notification must fit into one frame (64B)
 +----------------------+
 | 0 - 63 bytes payload |
 +----------------------+
-```
 
-### MSG_START
-```
+MSG_START
 +---+---+---+---------------------------+
 | 0 | 1 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -64,10 +53,8 @@ Every notification must fit into one frame (64B)
 +----------------------+
 | 0 - 63 bytes payload |
 +----------------------+
-```
 
-### MSG_PART
-```
+MSG_PART
 +---+---+---+---------------------------+
 | 1 | 1 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -77,10 +64,8 @@ Every notification must fit into one frame (64B)
 +----------------------+
 | 0 - 63 bytes payload |
 +----------------------+
-```
 
-### MSG_END
-```
+MSG_END
 +---+---+---+---------------------------+
 | 1 | 0 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -93,32 +78,29 @@ Every notification must fit into one frame (64B)
 ```
 ## USB HID
 HID profile supports Control and Interrupt messages only. The message ones are used.
-### Frames
-#### NTF
-Every notification must fit into one frame (up to 1024B for full speed USB2)
 ```
+NTF
+Every notification must fit into one frame (up to 1024B for full speed USB2)
 +---+---+----------------+ +------------------------+
 | 0 | 0 | 6 bit reserved | | 0 - 1023 bytes payload |
 +---+---+----------------+ +------------------------+
-```
-#### MSG_START
-```
+
+MSG_START
 +---+---+----------------+ +------------------------+
 | 0 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
 +---+---+----------------+ +------------------------+
-```
-#### MSG_PART
-```
+
+MSG_PART
 +---+---+----------------+ +------------------------+
 | 1 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
 +---+---+----------------+ +------------------------+
-```
-#### MSG_END
-```
+
+MSG_END
 +---+---+----------------+ +---------------+
 | 1 | 0 | 6 bit reserved | | 2 bytes CRC32 |
 +---+---+----------------+ +---------------+
 ```
+
 ## RS485 Fatek
 ![image](https://user-images.githubusercontent.com/4949019/194261360-5d0834ba-09c8-4a62-a309-42be3bb6756a.png)
 
