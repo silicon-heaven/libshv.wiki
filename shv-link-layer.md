@@ -111,3 +111,5 @@ Every notification must fit into one frame (up to 1024B for full speed USB2)
 | 1 | 0 | 6 bit reserved | | 2 bytes CRC32 |
 +---+---+----------------+ +---------------+
 ```
+## RS485 Fatek
+![image](https://user-images.githubusercontent.com/4949019/194261360-5d0834ba-09c8-4a62-a309-42be3bb6756a.png)
