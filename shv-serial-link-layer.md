@@ -17,10 +17,10 @@ Every message is split to N frames. There are 4 types of frame
 
 Frame type | Value | Note
 ----|----|----
-NTF | 0 | Notify
-MSG_START | 1 | First frame of message
-MSG_PART | 3 | Next frame(s) of message
-MSG_END | 2 | Last frame of message containing checksum
+NFM | 0 | Not fragmented messge
+MFM_START | 2 | First frame of multi frame message
+MFM_CONT | 3 | Next frame(s) of multi frame message
+MFM_END | 1 | Last frame of multi frame message with CRC32
 
 ### CAN ID structure
 ```
@@ -32,14 +32,13 @@ MSG_END | 2 | Last frame of message containing checksum
   * 0 high
   * 1 low priority frame
 * frame type
-  * SFM - Not fragmented single frame message
-  * MFM - Multi frame message
+  * SFM - Not fragmented single frame message. SFM does not need CRC, since it is part of CAN frame already
+  * MFM - Multi frame message, consisting of `MFM_START` + `MFM_CONT`* + `MFM_END` 
 * dest device address - address of destination device. Destination device address of broadcast is `0x00`.
 
 ### Frames
 ```
 SFM
-Every notification must fit into one frame (64B)
 +---+---+---+---------------------------+
 | P | 0 | 0 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -61,7 +60,7 @@ MFM_START
 | 63 bytes payload |
 +---------------------+
 
-MFM_PART
+MFM_CONT
 +---+---+---+---------------------------+
 | P | 1 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
@@ -87,44 +86,44 @@ MFM_END
 +------------+
 ```
 
-Payload of `MFM_PART` might be 62 bytes in case when `MFM_END` contains just CRC32, which must not be split btween frames.
+Payload of `MFM_PART` might be 62 bytes in case, when `MFM_END` contains just CRC32, which must not be split between frames.
 
 
 ## USB HID
-HID profile supports Control and Interrupt messages only. The message ones are used.
+HID profile supports Control and Interrupt messages only. The Interrupt ones are used.
 ```
-NTF
-Every notification must fit into one frame (up to 1024B for full speed USB2)
+SFM
 +---+---+----------------+ +------------------------+
 | 0 | 0 | 6 bit reserved | | 0 - 1023 bytes payload |
 +---+---+----------------+ +------------------------+
 
-MSG_START
-+---+---+----------------+ +------------------------+
-| 0 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
-+---+---+----------------+ +------------------------+
+MFM_START
++---+---+----------------+ +--------------------+
+| 1 | 0 | 6 bit reserved | | 1024 bytes payload |
++---+---+----------------+ +--------------------+
 
-MSG_PART
-+---+---+----------------+ +------------------------+
-| 1 | 1 | 6 bit reserved | | 0 - 1023 bytes payload |
-+---+---+----------------+ +------------------------+
+MFM_CONT
++---+---+----------------+ +-------------------------+
+| 1 | 1 | 6 bit reserved | | 1023-1024 bytes payload |
++---+---+----------------+ +-------------------------+
 
-MSG_END
-+---+---+----------------+ +---------------+
-| 1 | 0 | 6 bit reserved | | 2 bytes CRC32 |
-+---+---+----------------+ +---------------+
+MFM_END
++---+---+----------------+ +----------------------+ +---------------+
+| 0 | 1 | 6 bit reserved | | 0-1022 bytes payload | | 2 bytes CRC32 |
++---+---+----------------+ +----------------------+ +---------------+
 ```
 
 ## RS485 Fatek
 ![image](https://user-images.githubusercontent.com/4949019/194261360-5d0834ba-09c8-4a62-a309-42be3bb6756a.png)
 
-* `NTF` is not supported as the RS485 is single-master
-* `MSG` frames have the same structure as for USB HID
-* Command code `47`(Write to continuous registers) will be used for `MSG` frames transfer
-* `MSG` frames will be coded as HEX
+* Slave notifications are not supported as the RS485 is single-master and slave cannot initiate communication. We can implement it in future, when the bus master will periodically poll clients with `PING` command code `TODO`. If the slave will have data to send, then it reply with data containing notification data
+* Frames have the same structure as for USB HID
+* Command code `47`(Write to continuous registers) will be used for frames transfer
+* Frames data will be coded as HEX
 * Max payload length is 127B
+* If the message sent to slave is RPC request then the response data must be send in immediate Fatek response to this message. If the slave cannot create the response as quickly, then it must be polled using `PING` command.   
 
-## RS232
+## RS232 without control signal wires (just Tx/Rx)
 ```
 +-----+--------+------+-------+
 | STX | length | data | CRC32 |
@@ -135,26 +134,19 @@ MSG_END
 * `ESC` escape `0xFE` ?
   * `STX` in data will be coded as `ESC``ESTX`
   * `ESC` in data will be coded as `ESC``ESC`
-* length - number of (not escaped?) data bytes
+* length - ChainPack UInt number of **not escaped** data bytes, note that `length` itself might be escaped. 
 * data - escaped message data (RPC message coded in chainpack)
 
 ## UDP
 ```
-First frame
-+--------+----------+------+
-| MSG_ID |    1     | data |
-+--------+----------+------+
-N-th frame
-+--------+----------+------+
-| MSG_ID |    N     | data |
-+--------+----------+------+
-Last frame
-+--------+----------+------+--------+
-| MSG_ID |    0     | data | CRC32? |
-+--------+----------+------+--------+
+MFM_START
++--------+----------+-----------+------+
+| MSG_ID |    0     | FRAME_CNT | data |
++--------+----------+-----------+------+
+MFM_CONT
++--------+-------------------+------+
+| MSG_ID | 1 - (FRAME_CNT-1) | data |
++--------+-------------------+------+
 ```
-* `MSG_ID` - Every message will be identified by 32b `MSG_ID` random number generated before the message is sent
-* `N` - position of frame in message
-  * `0` - last frame
-  * `1` - first frame
-  * `2` - second frame
+* `MSG_ID` - Every message will be identified by 32b `MSG_ID` serial number generated by sender, can be 0 for `SFM`. `SFM` is communicated as `MFM_START` where `FRAME_CNT == 1`
+* `FRAME_CNT` - number of frames necessary to receive whole message
