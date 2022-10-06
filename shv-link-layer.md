@@ -1,4 +1,4 @@
-# SHV link layer
+# SHV serial link layer (DRAFT)
 
 - [TCP/IP](#tcp-ip)
 - [CAN-FD](#can-fd)
