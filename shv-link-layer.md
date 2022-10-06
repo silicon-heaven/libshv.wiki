@@ -1,14 +1,22 @@
 # SHV link layer
 
-- [SHV link layer](#shv-link-layer)
-  * [TCP/IP](#tcp-ip)
-  * [CAN-FD](#can-fd)
-    + [CAN ID structure](#can-id-structure)
-    + [Frames](#frames)
-      - [NTF](#ntf)
-    + [MSG_START](#msg-start)
-    + [MSG_PART](#msg-part)
-    + [MSG_END](#msg-end)
+- [TCP/IP](#tcp-ip)
+- [CAN-FD](#can-fd)
+  * [CAN ID structure](#can-id-structure)
+  * [Frames](#frames)
+    + [NTF](#ntf)
+  * [MSG_START](#msg-start)
+  * [MSG_PART](#msg-part)
+  * [MSG_END](#msg-end)
+- [USB HID](#usb-hid)
+  * [Frames](#frames-1)
+    + [NTF](#ntf-1)
+    + [MSG_START](#msg-start-1)
+    + [MSG_PART](#msg-part-1)
+    + [MSG_END](#msg-end-1)
+- [RS485 Fatek](#rs485-fatek)
+- [RS232](#rs232)
+- [UDP](#udp)
 
 ## TCP/IP
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on client or server side and whole communication is reestablished again.
@@ -113,3 +121,44 @@ Every notification must fit into one frame (up to 1024B for full speed USB2)
 ```
 ## RS485 Fatek
 ![image](https://user-images.githubusercontent.com/4949019/194261360-5d0834ba-09c8-4a62-a309-42be3bb6756a.png)
+
+* `NTF` is not supported as the RS485 is single-master
+* `MSG` frames have the same structure as for USB HID
+* Command code `47`(Write to continuous registers) will be used for `MSG` frames transfer
+* `MSG` frames will be coded as HEX
+* Max payload length is 127B
+
+## RS232
+```
++-----+--------+------+-------+
+| STX | length | data | CRC32 |
++-----+--------+------+-------+
+```
+* `STX` start of message `0xFF` ?
+* `ESTX` escapd STX code `0xFD` ?
+* `ESC` escape `0xFE` ?
+  * `STX` in data will be coded as `ESC``ESTX`
+  * `ESC` in data will be coded as `ESC``ESC`
+* length - number of (not escaped?) data bytes
+* data - escaped message data (RPC message coded in chainpack)
+
+## UDP
+```
+First frame
++--------+----------+------+
+| MSG_ID |    1     | data |
++--------+----------+------+
+N-th frame
++--------+----------+------+
+| MSG_ID |    N     | data |
++--------+----------+------+
+Last frame
++--------+----------+------+--------+
+| MSG_ID |    0     | data | CRC32? |
++--------+----------+------+--------+
+```
+* `MSG_ID` - Every message will be identified by 32b `MSG_ID` random number generated before the message is sent
+* `N` - position of frame in message
+  * `0` - last frame
+  * `1` - first frame
+  * `2` - second frame
