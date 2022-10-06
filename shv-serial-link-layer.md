@@ -6,8 +6,10 @@
   * [Frames](#frames)
 - [USB HID](#usb-hid)
 - [RS485 Fatek](#rs485-fatek)
-- [RS232](#rs232)
+- [RS232 without control signal wires (just Tx/Rx)](#rs232-without-control-signal-wires--just-tx-rx-)
 - [UDP](#udp)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 ## TCP/IP
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on client or server side and whole communication is reestablished again.
