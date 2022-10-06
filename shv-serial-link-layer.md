@@ -24,17 +24,24 @@ MSG_END | 2 | Last frame of message containing checksum
 
 ### CAN ID structure
 ```
-+------------------+----------------+---------------------------+
-| 2 bit frame type | 1 bit reserved | 8 bit dest device address |
-+------------------+----------------+---------------------------+
++----------------+------------------+---------------------------+
+| 1 bit priority | 2 bit frame type | 8 bit dest device address |
++----------------+------------------+---------------------------+
 ```
-Destination device address is `0xFF` for NTF ???
+* priority
+  * 0 high
+  * 1 low priority frame
+* frame type
+  * SFM - Not fragmented single frame message
+  * MFM - Multi frame message
+* dest device address - address of destination device. Destination device address of broadcast is `0x00`.
+
 ### Frames
 ```
-NTF
+SFM
 Every notification must fit into one frame (64B)
 +---+---+---+---------------------------+
-| 0 | 0 | 1 | 8 bit dest device address |
+| P | 0 | 0 | 8 bit dest device address |
 +---+---+---+---------------------------+
 +--------------------------+
 | 8 bit src device address |
@@ -43,39 +50,46 @@ Every notification must fit into one frame (64B)
 | 0 - 63 bytes payload |
 +----------------------+
 
-MSG_START
+MFM_START
 +---+---+---+---------------------------+
-| 0 | 1 | 1 | 8 bit dest device address |
+| P | 0 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
 +--------------------------+
 | 8 bit src device address |
 +--------------------------+
-+----------------------+
-| 0 - 63 bytes payload |
-+----------------------+
++---------------------+
+| 63 bytes payload |
++---------------------+
 
-MSG_PART
+MFM_PART
 +---+---+---+---------------------------+
-| 1 | 1 | 1 | 8 bit dest device address |
+| P | 1 | 1 | 8 bit dest device address |
 +---+---+---+---------------------------+
 +--------------------------+
 | 8 bit src device address |
 +--------------------------+
-+----------------------+
-| 0 - 63 bytes payload |
-+----------------------+
++---------------------+
+| 62-63 bytes payload |
++---------------------+
 
-MSG_END
+MFM_END
 +---+---+---+---------------------------+
-| 1 | 0 | 1 | 8 bit dest device address |
+| P | 1 | 0 | 8 bit dest device address |
 +---+---+---+---------------------------+
 +--------------------------+
 | 8 bit src device address |
 +--------------------------+
++----------------------+
+| 0 - 61 bytes payload |
++----------------------+
 +------------+
 | 16 bit CRC |
 +------------+
 ```
+
+Payload of `MFM_PART` might be 62 bytes in case when `MFM_END` contains just CRC32, which must not be split btween frames.
+
+
 ## USB HID
 HID profile supports Control and Interrupt messages only. The message ones are used.
 ```
