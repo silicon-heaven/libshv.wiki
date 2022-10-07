@@ -11,6 +11,12 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+Open points:
+1. CAN-FD cannot have arbitrary message length, there are following possible solutions:
+   1. chainpack message can be padded by zeroes so extra bytes at the message end doesn't hurt.
+   1. we can add `LEN` byte after `SRC_ADDR` to `SFM` and `MFM_END` messages
+1. Do we need CRC32 or is CRC16 sufficient?
+
 ## TCP/IP
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on client or server side and whole communication is reestablished again.
 
