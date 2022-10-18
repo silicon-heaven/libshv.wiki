@@ -31,36 +31,35 @@ MFM_CONT | 3 | Next frame(s) of multi frame message
 MFM_END | 1 | Last frame of multi frame message with CRC32
 
 ### CAN ID structure
+We have chosen identifiers not to collide with CANopen FD NMT and USDO. PDO2tx, PDO3tx, PDO3rx, PDO4tx are hijacked.
 ```
-+----------------+------------------+---------------------------+
-| 1 bit priority | 2 bit frame type | 8 bit src device address  |
-+----------------+------------------+---------------------------+
++----------------+---------------------------+
+| 3 bit priority | 8 bit src device address  |
++----------------+---------------------------+
 ```
 * priority
-  * 0 high
-  * 1 low priority frame
+  * 011 high
+  * 100 low priority frame
+* src device address - address of sender device.
+
+### Frames
 * frame type
   * SFM - Not fragmented single frame message. SFM does not need CRC, since it is part of CAN frame already
   * MFM - Multi frame message, consisting of `MFM_START` + `MFM_CONT`* + `MFM_END` 
-* src device address - address of destination device. Destination device address of broadcast is `0x00`.
 
-### Frames
 ```
 SFM
-+---+---+---+--------------------------+
-| P | 0 | 0 | 8 bit src device address |
-+---+---+---+--------------------------+
-+---------------------------+
-| 8 bit dest device address |
-+---------------------------+
++---------------------------+-----------------------+----------------------+ 
+| 8 bit dest device address | 2 bit frame type (00) | 6 bit payload length |
++---------------------------+-----------------------+----------------------+ 
 +----------------------+
-| 0 - 63 bytes payload |
+| 0 - 62 bytes payload |
 +----------------------+
 
 MFM_START
-+---+---+---+---------------------------+
-| P | 0 | 1 | 8 bit dest device address |
-+---+---+---+---------------------------+
++---------------------------+-----------------------+-------------------------+ 
+| 8 bit dest device address | 2 bit frame type (01) | 6 bit payload length HI |
++---------------------------+-----------------------+-------------------------+ 
 +--------------------------+
 | 8 bit src device address |
 +--------------------------+
