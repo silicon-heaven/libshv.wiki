@@ -33,7 +33,7 @@ MFM_END | 1 | Last frame of multi frame message with CRC32
 ### CAN ID structure
 ```
 +----------------+------------------+---------------------------+
-| 1 bit priority | 2 bit frame type | 8 bit dest device address |
+| 1 bit priority | 2 bit frame type | 8 bit src device address  |
 +----------------+------------------+---------------------------+
 ```
 * priority
@@ -42,17 +42,17 @@ MFM_END | 1 | Last frame of multi frame message with CRC32
 * frame type
   * SFM - Not fragmented single frame message. SFM does not need CRC, since it is part of CAN frame already
   * MFM - Multi frame message, consisting of `MFM_START` + `MFM_CONT`* + `MFM_END` 
-* dest device address - address of destination device. Destination device address of broadcast is `0x00`.
+* src device address - address of destination device. Destination device address of broadcast is `0x00`.
 
 ### Frames
 ```
 SFM
-+---+---+---+---------------------------+
-| P | 0 | 0 | 8 bit dest device address |
-+---+---+---+---------------------------+
-+--------------------------+
-| 8 bit src device address |
-+--------------------------+
++---+---+---+--------------------------+
+| P | 0 | 0 | 8 bit src device address |
++---+---+---+--------------------------+
++---------------------------+
+| 8 bit dest device address |
++---------------------------+
 +----------------------+
 | 0 - 63 bytes payload |
 +----------------------+
