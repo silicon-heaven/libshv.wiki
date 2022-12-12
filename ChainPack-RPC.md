@@ -59,9 +59,8 @@ all formats are convertible each to the other without information loss with only
 130 82 10000010 Int
 131 83 10000011 Double
 132 84 10000100 Bool
-133 85 10000101 Blob_depr
+133 85 10000101 Blob
 134 86 10000110 String
-135 87 10000111 DateTimeEpoch_depr
 136 88 10001000 List
 137 89 10001001 Map
 138 8a 10001010 IMap
