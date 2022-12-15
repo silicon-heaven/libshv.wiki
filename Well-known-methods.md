@@ -123,7 +123,7 @@ Returns:
 
 un-subscribe unexpected notification. When client receive unexpected notification, it can call this method to get rid of it. Broker returns `true` or `false` if some subscription matching `path` and `method` of unwanted notification was found and deleted or not.
 
-If more subscriptions are found, the one with wild-carded `method` will be removed first. This way the "debug subscriptions" will be removed first, what is correct, because they are not needed for proper system function.
+If more subscriptions are found, the one with method wild-card will be removed first. This way the "debug subscriptions" will be removed first, what is correct, because they are not needed for proper system function.
 
 ## chng
 node value changed notification, cannot be called explicitly
