@@ -22,26 +22,76 @@ Unified log format is used when it is retrieved from any SHV device.
 Example:
 ```
 <
-	"dateTime":d"2018-10-01T14:51:47.232+02",
-	"logVersion":3,
-	"params":{
-		"maxRecordCount":1000,    
-		"since":d"2018-10-01T10:20:30Z",
-		"withSnapshot":false
+	"dateTime":d"2022-12-16T20:57:44.908Z",
+	"logParams":{
+		"recordCountLimit":10000,
+		"since":d"2022-12-15T20:57:40.297Z",
+		"until":d"2022-12-16T21:57:40.297Z",
+		"withPathsDict":true,
+		"withSnapshot":false,
+		"withTypeInfo":false
 	},
-	"device":{
-		"id":"DS:1"
+	"logVersion":2,
+	"pathsDict":i{
+		0:"shv/system/1/voltage600",
+		1:"shv/heating/1/airTemp",
+		2:"shv/vet/1/vehicleDetected",
+		3:"shv/vet/1/status",
+		4:"shv/vet/1/status/direction",
+		5:"shv/tc/1/status/occupied",
+		6:"shv/tc/1/status",
+		7:"shv/system/1/status/blocked",
+		8:"shv/system/1/status",
+		9:"shv/ppi/1/status/blocked",
+		10:"shv/ppi/1/status",
+		11:"shv/tc/2/status/occupied",
+		12:"shv/tc/2/status",
 	},
-	"fields":[
-		{"name": "timestamp"},
-		{"name": "orig_timestamp"},
-		{"name": "path"},
-		{"name": "value"},
+	"recordCount":4187,
+	"recordCountLimit":10000,
+	"recordCountLimitHit":false,
+	"since":d"2022-12-15T20:57:40.297Z",
+	"until":d"2022-12-16T21:57:40.297Z",
+	"withPathsDict":true,
+	"withSnapshot":false
+>[
+	[d"2022-12-15T21:01:09.990Z", 0, 651., null, null, 0u, null],
+	[d"2022-12-15T21:02:03.190Z", 1, -5., null, null, 0u, null],
+	[
+		d"2022-12-15T21:04:01.530Z",
+		2,
+		{"transceiverPosition":1, "vehicleId":3023, "vehiclePosition":1},
+		null,
+		null,
+		1u,
+		null
 	],
->
-[
-	[d"2022-01-11T15:38:50.104Z", , "status", 2u],
-	[d"2022-01-11T18:51:37.987Z", d"1970-01-01T18:51:37.987Z", "status", 1u]
+	[d"2022-12-15T21:04:01.530Z", 3, 0, null, null, 1u, null],
+	[d"2022-12-15T21:04:01.530Z", 4, 0, null, null, 0u, null],
+	[
+		d"2022-12-15T21:04:01.530Z",
+		2,
+		{"transceiverPosition":1, "vehicleId":3023, "vehiclePosition":1},
+		null,
+		null,
+		1u,
+		null
+	],
+	[d"2022-12-15T21:04:03.860Z", 5, true, null, null, 0u, null],
+	[d"2022-12-15T21:04:03.860Z", 6, 1, null, null, 0u, null],
+	[d"2022-12-15T21:04:03.860Z", 7, true, null, null, 0u, null],
+	[d"2022-12-15T21:04:03.860Z", 8, 2, null, null, 0u, null],
+	[d"2022-12-15T21:04:03.960Z", 9, true, null, null, 0u, null],
+	[d"2022-12-15T21:04:03.960Z", 10, 18, null, null, 0u, null],
+	[d"2022-12-15T21:04:06.060Z", 11, true, null, null, 0u, null],
+	[d"2022-12-15T21:04:06.060Z", 12, 1, null, null, 0u, null],
+	[d"2022-12-15T21:04:10.860Z", 5, false, null, null, 0u, null],
+	[d"2022-12-15T21:04:10.860Z", 6, 0, null, null, 0u, null],
+	[d"2022-12-15T21:04:12.760Z", 11, false, null, null, 0u, null],
+	[d"2022-12-15T21:04:12.760Z", 12, 0, null, null, 0u, null],
+	[d"2022-12-15T21:04:12.760Z", 7, false, null, null, 0u, null],
+	[d"2022-12-15T21:04:12.760Z", 8, 0, null, null, 0u, null],
+	[d"2022-12-15T21:04:12.860Z", 9, false, null, null, 0u, null],
 ]
 ```
 
