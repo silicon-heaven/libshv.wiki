@@ -1,8 +1,19 @@
 # SHV remote log
 
 ## getLog
-
-`getLog({"since": dt1|"last", "until": dt2|null, "withSnapshot": true|false })`
+```
+getLog({"since": dt1|"last", "until": dt2|null, "withSnapshot": true|false, "withPathsDict": true|false, "recordCountLimit": 1000 })
+```
+parameters:
+* `since` - default: null
+  * dt1 - time of first returned record
+  * null - time of first record in history available
+* `until` - default: null
+  * dt2 - time of last returned record exclusively, records with TS >= dt2 will not be part of response 
+  * null - all records or until `recordCountLimit` is hit
+* `withSnapshot` - default false,  return snapshot of all values in time == since, all the snapshot entries will have time == since
+* `withPathsDict` - default true, return `pathsDict` in metadata. PathsDict maps every entry path to unique int number. This can save some space in returned log.
+* `recordCountLimit` - default 1000, maximum number of records returned, client is free to return less than `recordCountLimit` requested.
 
 ## Unified SHV log format
 
