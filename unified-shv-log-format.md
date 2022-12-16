@@ -7,7 +7,8 @@ getLog({"since": dt1|"last", "until": dt2|null, "withSnapshot": true|false, "wit
 parameters:
 * `since` - default: null
   * dt1 - time of first returned record
-  * null - time of first record in history available
+  * `null` - time of first record in history available
+  * `"last"` - obviously used together with `withSnapshot == true`, time of the most recent record in history log is taken a `since` value. 
 * `until` - default: null
   * dt2 - time of last returned record exclusively, records with TS >= dt2 will not be part of response 
   * null - all records or until `recordCountLimit` is hit
