@@ -7,8 +7,8 @@
 +------+
 ```
 
-## TCP/IP
-RPC communication is checked by TCP protocol. The socket is closed in the case of an error on client or server side and whole communication is reestablished again.
+## TCP/IP / Stream
+RPC communication is checked by TCP protocol. The socket is closed in the case of an error on the client or server side, and the whole communication is re-established. The error is also raised when no byte is received for 5 seconds on an incomplete message.
 
 ```
 +--------+------+
@@ -167,3 +167,5 @@ MFM_END
   * `ESC` in data will be coded as `ESC` `ESC`
 * data - escaped message data (RPC message coded in chainpack)
 * CRC32 - escaped CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
+
+The message is considered invalid when no bytes are received for 5 seconds.
