@@ -178,16 +178,14 @@ The message is considered invalid when no bytes are received for 5 seconds.
 
 ## RS232 / Serial alternate proposal
 ```
-+-----+--------+-------------+------+-------+
-| STX | length | gen(length) | data | CRC32 |
-+-----+--------+-------------+------+-------+
++-----+--------+---------------+------+-------+
+| STX | length | check(length) | data | CRC32 |
++-----+--------+---------------+------+-------+
 ```
 * `STX` start of message `0xA5`
 * length - 32 bit message length including `STX` and `CRC`
-+ gen(length) - 32 bit number geberated from length using some kind of pseudorandom generator, for example `x(n+1) = A * x(n) + B (mod N)`
++ check(length) - 32 bit number generated from length using some kind of pseudorandom generator, for example `check(n) = A * n + B (mod N)`
 * data - RPC message coded in chainpack
 * CRC32 - escaped CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
 
- 
-
-The message is considered invalid when no bytes are received for 5 seconds.
+We can easily detect start of message inspecting first 8 bytes after `STX` + `CRC` because we know length.
