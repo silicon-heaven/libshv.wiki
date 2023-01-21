@@ -15,6 +15,12 @@ RPC communication is checked by TCP protocol. The socket is closed in the case o
 | length | data |
 +--------+------+
 ```
+Note that TCP data consist of protoclo_type + RPC message
+* [protocol_type](https://github.com/silicon-heaven/libshv/blob/353424a9b9b1943761a6a6ec50c1eb516a00877e/libshvchainpack/src/chainpack/rpc.h#L13) - 1 byte 
+  * 01 - Chainpack
+  * 02 - Cpon (deprecated)
+  * 03 - Json (deprecated)
+
 
 ## CAN-FD (DRAFT)
 Every message is split to N frames. There are 4 types of frame
@@ -167,5 +173,19 @@ MFM_END
   * `ESC` in data will be coded as `ESC` `ESC`
 * data - escaped message data (RPC message coded in chainpack)
 * CRC32 - escaped CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
+
+The message is considered invalid when no bytes are received for 5 seconds.
+
+## RS232 / Serial alternate proposal
+```
++-----+------------+----------------+------+-------+
+| STX | length 32  | gen(length) 32 | data | CRC32 |
++-----+------------+----------------+------+-------+
+```
+* `STX` start of message `0xA2`
+* data - escaped message data (RPC message coded in chainpack)
+* CRC32 - escaped CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
+
+ x n+1 = P 1 x n + P 2       (mod N)
 
 The message is considered invalid when no bytes are received for 5 seconds.
