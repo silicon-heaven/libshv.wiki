@@ -172,7 +172,7 @@ MFM_END
   * `ETX` in data will be coded as `ESC` `EETX`
   * `ESC` in data will be coded as `ESC` `ESC`
 * data - escaped message data (RPC message coded in chainpack)
-* CRC32 - escaped CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
+* CRC32 - escaped BE CRC32 of data ([POSIX CRC32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check))
 
 The message is considered invalid when no bytes are received for 5 seconds.
 
