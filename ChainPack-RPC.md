@@ -7,6 +7,7 @@
 * [Large data transfer](Large-data-transfer)
 * [Shv access control](shv-access-control)
 * [RPC calls with compressed payload (DRAFT)](rpc-calls-with-compressed-payload)
+* [Multipart messages (DRAFT)](multipart-messages)
 
 ## Connectors
 * C - `malloc()` free implementation
