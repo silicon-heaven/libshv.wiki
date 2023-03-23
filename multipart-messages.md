@@ -27,4 +27,14 @@ What multipart messages can be good for:
 1. File device will split file content to N chunks
 1. N RpcResponses will be sent back to client
    * every response will have `rqId == 1`
-   * first N-1 responses 
+   * first N-1 responses will be set with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
+   * N-th response will be set without `part` in metadata or with `part == false` and `chunk == true` + 'result == BLOB_DATA_n' in response
+
+### Send large file
+1. client issue `getFile()` with `rqId == 1` for example.
+1. File device will split file content to N chunks
+1. N RpcResponses will be sent back to client
+   * every response will have `rqId == 1`
+   * first N-1 responses will be set with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
+   * N-th response will be set without `part` in metadata or with `part == false` and `chunk == true` + 'result == BLOB_DATA_n' in response
+
