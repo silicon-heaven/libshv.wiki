@@ -7,7 +7,7 @@ RpcResult keys enum will be extended by next keys:
   * `String`, `Blob` will be concatenated
   * `List` will be appended
   * `Map` will be merged
-* `progress` - IMap with following keys:
+* `progress` - optional IMap with following keys:
   * `index` - index of current part `<0, count)`
   * `count` - part count
   * `message` 
