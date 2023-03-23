@@ -14,6 +14,8 @@ RpcResult keys enum will be extended by next keys:
  
 Receiver of multipart message can cancel whole transfer, if it sent back Error RpcResponse, `rcid` must be part of RpcRequest to enable this.
 
+Also sender can cancel whole transfer, if it will send RpcResponse with `error` set
+
 What multipart messages can be good for:
 * transfer big file in N chunks with progress
 * keep client informed about progress of very long time lasting Rpc Call
