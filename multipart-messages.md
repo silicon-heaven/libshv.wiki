@@ -19,3 +19,4 @@ Also sender can cancel whole transfer, if it will send RpcResponse with `error` 
 What multipart messages can be good for:
 * transfer big file in N chunks with progress
 * keep client informed about progress of very long time lasting Rpc Call
+* tunneling
