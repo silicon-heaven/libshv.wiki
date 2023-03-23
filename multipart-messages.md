@@ -3,11 +3,11 @@
 New meta key `part` will be introduced in RpcResponse. RpcResponse without `part` key is considered to be the final one. This is aligned with single-part messages, which currently have not a `part` key.
 
 RpcResult keys enum will be extended by next keys:
-* `chunk` - if `chunk` key is received, then `result` should be appended to result of previous chunks
+* `chunk` - optional, if `chunk` key is received, then `result` should be appended to result of previous chunks
   * `String`, `Blob` will be concatenated
   * `List` will be appended
   * `Map` will be merged
-* `progress` - optional IMap with following keys:
+* `progress` - optional, IMap with following keys:
   * `index` - index of current part `<0, count)`
   * `count` - part count
   * `message` 
