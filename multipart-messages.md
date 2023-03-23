@@ -7,10 +7,10 @@ RpcResult keys enum will be extended by next keys:
   * `String`, `Blob` will be concatenated
   * `List` will be appended
   * `Map` will be merged
-* 'progress' TBD
-  1. `[n,m]` - part `n` of `m` message parts
-  1. `[n]` - part `n` of unknown number of message parts
-  1. `[null]` - unknown part of unknown number of message parts
+* `progress` - IMap with following keys:
+  * `index` - index of current part `<0, count)`
+  * `count` - part count
+  * `message` 
  
 Receiver of multipart message can cancel whole transfer, if it sent back Error RpcResponse, `rcid` must be part of RpcRequest to enable this.
 
