@@ -23,18 +23,35 @@ What multipart messages can be good for:
 
 ## Use cases
 ### Receive large file
-1. client issue `getFile()` with `rqId == 1` for example.
+1. client issue `getFile()` `rqId = RQID`
 1. File device will split file content to N chunks
 1. N RpcResponses will be sent back to client
-   * every response will have `rqId == 1`
-   * first N-1 responses will be set with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
-   * N-th response will be set without `part` in metadata or with `part == false` and `chunk == true` + 'result == BLOB_DATA_n' in response
+   * every response will have `rqId == RQID`
+   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
+   * N-th response will be sent with `part == false` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response data
 
 ### Send large file
-1. client issue `getFile()` with `rqId == 1` for example.
-1. File device will split file content to N chunks
-1. N RpcResponses will be sent back to client
-   * every response will have `rqId == 1`
-   * first N-1 responses will be set with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
-   * N-th response will be set without `part` in metadata or with `part == false` and `chunk == true` + 'result == BLOB_DATA_n' in response
+1. client issue `sendFile()` with `rqId == RQID` + `rcid == null` + `part == true` key set in metadata.
+1. device responses with some `result` and wait for more messages with `rqId == RQID`, client will take `rcid` list from response, we will call it `RCID` 
+1. Client will split file content to N chunks
+1. N RpcResponses will be sent back to device
+   * every response will have `rqId == RQID` + `cid == RCID`
+   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
+   * N-th response will be sent with `part == false` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response data
 
+### Long lasting computation with progress
+1. client issue `heavyComputation()` with `rqId = RQID`
+1. N RpcResponses will be sent back to client
+   * every response will have `rqId == RQID`
+   * first N-1 responses will be sent with `part==true` in metadata and `progress = PROGRESS_MAP` + 'result == null' in response
+   * N-th response will be sent with `part == false` in metadata and 'result == 42' in response data
+
+### Bi-directional tunnel
+1. client issue `openTunnel()` with `rqId == RQID` + `rcid == null` + `part == true` key set in metadata.
+1. device will save first message `cid` as `CID`
+1. Device responses with some `result` and wait for more messages with `rqId == RQID`, client will take `rcid` list from response, we will call it `RCID` 
+1. Client will send any data to its tunnel end as Rpcresponse with `rqId == RQID` + `cid == RCID`
+1. Device will send any data to its tunnel end as Rpcresponse with `rqId == RQID` + `cid == CID`
+1. Tunnel is closet if
+   * Client or device send RpcResponse with `part = false`
+   * Client or device send RpcResponse with `error` set
