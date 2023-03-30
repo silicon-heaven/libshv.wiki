@@ -251,6 +251,7 @@ example:
 10001100|10001010|00000001|01100001|10000110|01000000|01111011|10000011|10001100|01000001|01000010|01000011|11111111|10000100|11111111
 ```
 ##### Map
+Key value container with unique keys, key order is not guaranteed.
 ```
 +--------------+------------+-----+--------------+------------+------+
 | String key_1 | RpcValue_1 | ... | String key_n | RpcValue_n | TERM |
@@ -262,6 +263,7 @@ example:
 10001101|00000011|01100010|01100001|01110010|01000010|00000011|01100010|01100001|01111010|01000011|00000011|01100110|01101111|01101111|10001100|01001011|01001100|01001101|11111111|11111111
 ```
 ##### IMap
+Key value container with unique keys, key order is not guaranteed.
 ```
 +-----------+------------+-----+-----------+------------+------+
 | Int key_1 | RpcValue_1 | ... | Int key_n | RpcValue_n | TERM |
@@ -272,6 +274,7 @@ i{1:"foo",2:"bar",333:15}
 ```
 ##### MetaMap
 Like `IMap` but can have also `String` keys. 
+Key key order is not guaranteed.
 
 ### RpcValue with MetaData
 MetaData are prepend before packed RpcValue in form of dictionary quoted by `<` and `>`. MetaMap may contain Int and String keys.
