@@ -10,7 +10,9 @@
 1. shvbroker takes list of groups of current client user
 1. `groups` should be mapped to the `roles` defined.
 1. shvbroker creates flatten list of all roles defined for this user
-1. Roles flattening proces traverse roles definition tree in order of their definition, level by level.
+1. Roles flattening proces traverse roles definition tree in order of their definition, level by level. 
+![image](https://user-images.githubusercontent.com/4949019/228773428-43f65b45-d117-456d-9bd0-4c2b090568cd.png)
+
 1. Each SHV method defines its `accessLevel` as a number > 0 or string which must be convertible to access level int by node, see method `ShvNode::grantToAccessLevel(...)`. `accessLevel == 0` means no-access.
 1. When client calls the RPC method, then shvbroker check access list (ACL) for all the user's `roles sorted by weight DESC`. 
 1. For `role` in roles sorted by `weight`, greatest first 
