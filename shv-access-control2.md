@@ -11,7 +11,9 @@
 1. `groups` should be mapped to the `roles` defined.
 1. shvbroker creates flatten list of all roles defined for this user
 1. Roles flattening proces traverse roles definition tree in order of their definition, level by level. 
-![image](https://user-images.githubusercontent.com/4949019/228773428-43f65b45-d117-456d-9bd0-4c2b090568cd.png) Flatten roles will be found as `A,B,C,D,G,E,F`
+![image](https://user-images.githubusercontent.com/4949019/228773428-43f65b45-d117-456d-9bd0-4c2b090568cd.png) 
+
+Flatten roles will be found as `A,B,C,D,G,E,F`
 1. For `role` in flatten roles 
    1. For `access-rule` in acces-rules in order of their definition 
       1. if request matches `access-rule`
