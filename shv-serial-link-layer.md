@@ -122,6 +122,9 @@ MFM_END
 
 CRC32 must not be split between frames.
 
+TODO: MFM_CONT needs some counter to prevent frames duplicates due to packet duplication.
+TODO: We need some packet that signals device overload (no ability to press new messages for some time)
+
 
 ## USB HID (DRAFT)
 HID profile supports Control and Interrupt messages only. The Interrupt ones are used.
