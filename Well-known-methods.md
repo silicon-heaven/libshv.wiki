@@ -62,8 +62,8 @@ list node methods
 
 `dir()` or `dir("method_name")` or `dir([method_name, attributes])`
 
-* calling `dir()` is the same as calling `dir([""])` is the same as calling `dir(["", 0])`
-* calling `dir("method")` is the same as calling `dir(["method"])` is the same as calling `dir(["method", 0])`
+* calling `dir()` is the same as calling `dir([""])` is the same as calling `dir(["", null])`
+* calling `dir("method")` is the same as calling `dir(["method"])` is the same as calling `dir(["method", null])`
 
 * `method_name`: currently supported are `empty string` to list all methods or `method_name` to get attributes of particular method `dir(["method_name", 127])` or `dir(["method_name", []])` or discover if method with `method_name` exists `dir("method_name")`
 * `attributes`
