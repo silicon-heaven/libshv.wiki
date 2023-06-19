@@ -1,26 +1,28 @@
 # SHV serial link layer
 
-## UDP
-```
-+---------------+------+
-| protocol_type | data |
-+---------------+------+
-```
-`protocol_type` and `data` have the same meaning like in stream case.
-
 ## TCP/IP / Stream
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on the client or server side, and the whole communication is re-established. The error is also raised when no byte is received for 5 seconds on an incomplete message.
 
 ```
-+--------+---------------+------+
-| length | protocol_type | data |
-+--------+---------------+------+
++--------+------+
+| length | data |
++--------+------+
 ```
+
+`data` consist of two parts
 * [protocol_type](https://github.com/silicon-heaven/libshv/blob/353424a9b9b1943761a6a6ec50c1eb516a00877e/libshvchainpack/src/chainpack/rpc.h#L13) - 1 byte 
   * 01 - Chainpack
   * 02 - Cpon (deprecated)
   * 03 - Json (deprecated)
-* `data` - RpcMessage encoded according to protocol type, `ChainPack` in most cases.
+* `RpcData` - RpcMessage encoded according to protocol type, `ChainPack` in most cases.
+
+## UDP
+```
++------+
+| data |
++------+
+```
+`protocol_type` and `data` have the same meaning like in stream case.
 
 ## CAN-FD (DRAFT)
 Every message is split to N frames. There are 4 types of frame
