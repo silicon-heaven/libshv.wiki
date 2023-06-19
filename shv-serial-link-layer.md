@@ -2,25 +2,24 @@
 
 ## UDP
 ```
-+------+
-| data |
-+------+
++---------------+------+
+| protocol_type | data |
++---------------+------+
 ```
 
 ## TCP/IP / Stream
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on the client or server side, and the whole communication is re-established. The error is also raised when no byte is received for 5 seconds on an incomplete message.
 
 ```
-+--------+------+
-| length | data |
-+--------+------+
++--------+---------------+------+
+| length | protocol_type | data |
++--------+---------------+------+
 ```
-Note that TCP data consist of protocol_type + RPC message
 * [protocol_type](https://github.com/silicon-heaven/libshv/blob/353424a9b9b1943761a6a6ec50c1eb516a00877e/libshvchainpack/src/chainpack/rpc.h#L13) - 1 byte 
   * 01 - Chainpack
   * 02 - Cpon (deprecated)
   * 03 - Json (deprecated)
-
+* `data` - RpcMessage encoded according to protocol type, `ChainPack` in most cases.
 
 ## CAN-FD (DRAFT)
 Every message is split to N frames. There are 4 types of frame
