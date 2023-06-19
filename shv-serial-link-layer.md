@@ -6,6 +6,7 @@
 | protocol_type | data |
 +---------------+------+
 ```
+`protocol_type` and `data` have the same meaning like in stream case.
 
 ## TCP/IP / Stream
 RPC communication is checked by TCP protocol. The socket is closed in the case of an error on the client or server side, and the whole communication is re-established. The error is also raised when no byte is received for 5 seconds on an incomplete message.
