@@ -25,7 +25,7 @@ RPC communication is checked by TCP protocol. The socket is closed in the case o
 `protocol_type` and `data` have the same meaning like in stream case.
 
 ## CAN-FD (DRAFT)
-Every message is split to N frames. There are 4 types of frame
+`data` is split to N frames. There are 4 types of frame
 
 Scenarios:
 1. SFM frame is lost
