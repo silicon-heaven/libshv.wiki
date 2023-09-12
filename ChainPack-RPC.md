@@ -1,10 +1,9 @@
 # SHV RPC (ChainPack RPC)
 
-## [SHV Documentation moved](https://silicon-heaven.github.io/shv-doc/index.html)
+## [SHV Documentation moved](https://silicon-heaven.github.io/shv-doc/)
 
 ## Obsolete documentation
 
-* [Documentation](https://silicon-heaven.github.io/shv-doc/)
 * [Well known methods](Well-known-methods)
 * [Service providers](Service-providers)
 * [Unified SHV log format](unified-shv-log-format)
