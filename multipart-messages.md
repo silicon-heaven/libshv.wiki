@@ -3,6 +3,8 @@
 
 New meta key `part` will be introduced in RpcResponse. RpcResponse without `part` key is considered to be the final one. This is aligned with single-part messages, which currently have not a `part` key.
 
+Second possibility is to consider message to be multipart, if `rcid` key is present in meta-data. When this approach will be used, then `rcid` must be always used when inner parts will be transferred, what can lead to simpler client implementation because there will not be any need to store `rcid` received in first response to have opportunity to cancel whole transfer.  
+
 RpcMessage body IMap keys will be extended by following keys:
 * `chunk` - optional, if `chunk` key is received, then `result` should be appended to result of previous chunks
   * `String`, `Blob` will be concatenated
