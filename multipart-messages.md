@@ -1,3 +1,4 @@
+
 # Multipart messages
 
 New meta key `part` will be introduced in RpcResponse. RpcResponse without `part` key is considered to be the final one. This is aligned with single-part messages, which currently have not a `part` key.
@@ -27,8 +28,8 @@ What multipart messages can be good for:
 1. File device will split file content to N chunks
 1. N RpcResponses will be sent back to client
    * every response will have `rqId == RQID`
-   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
-   * N-th response will be sent with `part == false` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response data
+   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + `result == BLOB_DATA_n` in response
+   * N-th response will be sent with `part == false` in metadata and `chunk == true` + `result == BLOB_DATA_n` in response data
 
 ### Send large file
 1. client issue `sendFile()` with `rqId == RQID` + `rcid == null` + `part == true` key set in metadata.
@@ -36,15 +37,15 @@ What multipart messages can be good for:
 1. Client will split file content to N chunks
 1. N RpcResponses will be sent back to device
    * every response will have `rqId == RQID` + `cid == RCID`
-   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response
-   * N-th response will be sent with `part == false` in metadata and `chunk == true` + 'result == BLOB_DATA_n' in response data
+   * first N-1 responses will be sent with `part==true` in metadata and `chunk == true` + `result == BLOB_DATA_n` in response
+   * N-th response will be sent with `part == false` in metadata and `chunk == true` + `result == BLOB_DATA_n` in response data
 
 ### Long lasting computation with progress
 1. client issue `heavyComputation()` with `rqId = RQID`
 1. N RpcResponses will be sent back to client
    * every response will have `rqId == RQID`
-   * first N-1 responses will be sent with `part==true` in metadata and `progress = PROGRESS_MAP` + 'result == null' in response
-   * N-th response will be sent with `part == false` in metadata and 'result == 42' in response data
+   * first N-1 responses will be sent with `part==true` in metadata and `progress = PROGRESS_MAP` + `result == null` in response
+   * N-th response will be sent with `part == false` in metadata and `result == 42` in response data
 
 ### Bi-directional tunnel
 1. client issue `openTunnel()` with `rqId == RQID` + `rcid == null` + `part == true` key set in metadata.
