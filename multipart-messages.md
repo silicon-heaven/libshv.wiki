@@ -26,6 +26,28 @@ What multipart messages can be good for:
 * tunneling
 
 ## Use cases
+
+case              |  msg    | rcid | part | method      | param              | result  | error
+------------------|---------|------|------|-------------|--------------------|---------|------
+ send large file  | RQ      |      | x    | setFile     | file-name, chunk-1 |         | 
+ _                | RESP    | x    | x    |             |                    | null    | 
+ _                | CRESP-x |      | x    |             |                    | chunk-x | 
+ _                | CRESP-N |      |      |             |                    | chunk-N | 
+ get large file   | RQ      |      |      | getFile     | file-name          |         | 
+ _                | RESP-1  | x    | x    |             |                    | chunk-1 | 
+ _                | RESP-x  | x    | x    |             |                    | chunk-x | 
+ _                | RESP-N  | x    |      |             |                    | chunk-N | 
+ rpc wit progress | RQ      |      |      | primeNumber | 1E+28              |         | 
+ _                | RESP-1  | x    | x    |             |                    | chunk-1 | 
+ _                | RESP-x  | x    | x    |             |                    | chunk-x | 
+ _                | RESP-N  | x    |      |             |                    | chunk-N | 
+ tunnel           | RQ      |      |      | openTunnel  | null               |         | 
+ _                | RESP    | x    | x    |             |                    | data    | 
+ _                | CRESP-x |      | x    |             |                    | data    | 
+ _                | RESP-x  | x    | x    |             |                    | data    | 
+ _                | RESP-N  | x    |      |             |                    | data    | 
+ _                | CRESP-N |      |      |             |                    | data    | 
+
 ### Receive large file
 1. client issue `getFile()` `rqId = RQID`
 1. File device will split file content to N chunks
