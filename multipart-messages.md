@@ -78,5 +78,5 @@ case              |  msg    | rcid | part | method      | param              | r
 1. Device responses with some `result` and wait for more messages with `rqId == RQID`, client will take `rcid` list from response, we will call it `RCID` 
 1. Client will send any data to its tunnel end as Rpcresponse with `rqId == RQID` + `cid == RCID`
 1. Device will send any data to its tunnel end as Rpcresponse with `rqId == RQID` + `cid == CID`
-1. Tunnel is closet if
+1. Tunnel is closed if
    * Client or device send RpcResponse with `part = false`
