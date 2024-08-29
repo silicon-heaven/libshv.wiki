@@ -14,3 +14,4 @@ request ID clash possibility.
    1. `**/tunnel/tunid:close` is called
    1. RpcError message is sent by one of side
    1. There is no traffic for 1 minute
+1. Tunnel creation and destruction is signalized by `**/tunnel/tunid:ls:lsmod` signal
