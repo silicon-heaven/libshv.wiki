@@ -4,6 +4,12 @@
 First of all, the `rcid` idea is wrong. Caller cannot distinguish responses to own calls from tunnel/multipart messages responses. There is
 request ID clash possibility.
 
+### Long response result
+1. Client calls method foo/bar:baz with some request ID, let say `123`
+1. Device answers response with `SeqNo` attribute set to negative count of parts remaining to send, for example `-2` if response consists of three parts
+1. Last part has `SeqNo` attribute set to 0, note that single part message can have `SeqNo` attribute omitted because default value is zero.
+
+
 ### Bi-directional tunnel
 1. There is `**/tunnel:create` method returning `tunid` as `String`
 1. Upon successful tunnel creation, the `**/tunnel/tunid` node exists
