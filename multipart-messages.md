@@ -6,8 +6,8 @@ request ID clash possibility.
 
 ### Long response result
 1. Client calls method foo/bar:baz with some request ID, let say `123`
-1. Device answers response with `SeqNo` attribute set to negative count of parts remaining to send, for example `-2` if response consists of three parts
-1. Last part has `SeqNo` attribute set to 0, note that single part message can have `SeqNo` attribute omitted because default value is zero.
+1. Device can answer more responses with increasing `SeqNo` attribute starting at `0` and `Part` attribute set to `true`.
+1. Last part has `Part` attribute set to 0, note that single part message can have `Part` attribute omitted because default value is false.
 
 
 ### Bi-directional tunnel
