@@ -9,6 +9,9 @@ request ID clash possibility.
 1. Device can answer more responses with increasing `SeqNo` attribute starting at `0` and `Part` attribute set to `true`.
 1. Last part has `Part` attribute set to 0, note that single part message can have `Part` attribute omitted because default value is false.
 
+Result concatenation:
+1. List, String, Blob types are appended are appended to previous
+1. Map, IMap types are merged, more recent keys override the old ones.
 
 ### Bi-directional tunnel
 1. There is `**/tunnel:create` method returning `tunid` as `String`
