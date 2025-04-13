@@ -1,28 +1,68 @@
+# DRAFT: Multipart Messages and Bi-Directional Tunnel
 
-# DRAFT Multipart messages
+## ❌ Issue with `rcid`
 
-First of all, the `rcid` idea is wrong. Caller cannot distinguish responses to own calls from tunnel/multipart messages responses. There is
-request ID clash possibility.
+The `rcid` (request ID) concept is flawed.  
+The caller cannot reliably distinguish between responses to its own requests and responses related to tunnel or multipart messages.  
+This introduces a potential **request ID collision**.
 
-### Long response result
-1. Client calls method foo/bar:baz with some request ID, let say `123`
-1. Device can answer more responses with increasing `SeqNo` attribute starting at `0` and `Part` attribute set to `true`.
-1. Last part has `Part` attribute set to 0, note that single part message can have `Part` attribute omitted because default value is false.
+---
 
-Result concatenation:
-1. `List`, `String`, `Blob` types are appended are appended to previous
-1. `Map`, `IMap` types are merged, more recent keys override the old ones.
+## Multipart Responses (Long Results)
 
-### Bi-directional tunnel
-1. There is `**/tunnel:create` method returning `tunid` as `String`
-1. Upon successful tunnel creation, the `**/tunnel/tunid` node exists
-1. client can sen data to the tunnel calling `**/tunnel/tunid:write`
-1. The tunnel data exchange is started by first `**/tunnel/tunid:write` call.
-1. All responses to `**/tunnel/tunid:write` are send with request-id of first call, but with increasing `SeqNo` attribute value
-1. Request-id of subsequent `**/tunnel/tunid:write` calls is not checked currently, request-id og first `write` should be reused. 
-1. `SeqNo` is used just to check, that some message tunneled was not lost. This should not happen on TCP, but it might happen on CAN bus or Serial port. There is not correction mechanism defined when message lost occurs.
-1. Tunnel is closed when:
-   1. `**/tunnel/tunid:close` is called
-   1. RpcError message is sent by one of side
-   1. There is no traffic for 1 minute
-1. Tunnel creation and destruction is signalized by `**/tunnel/tunid:ls:lsmod` signal
+### Sequence Behavior
+
+1. The client sends a request (e.g., `foo/bar:baz`) with a request ID (e.g., `123`).
+2. The device may respond with **multiple parts**, each with:
+   - `SeqNo`: A sequential number starting at `0`
+   - `Part`: Set to `true` for all intermediate parts
+3. The **final part** has `Part` set to `false`, or the attribute may be omitted (defaults to `false`).
+
+### Result Concatenation Rules
+
+- For data types:
+  - `List`, `String`, `Blob`: Values are **appended** to previous parts.
+  - `Map`, `IMap`: Values are **merged**; keys in later parts override earlier ones.
+
+---
+
+## Bi-Directional Tunnel
+
+### Tunnel Lifecycle
+
+1. A tunnel is created by calling `**/tunnel:create`.
+2. The response includes a `tunid` (string).
+3. After creation, the node `**/tunnel/{tunid}` is available.
+4. The client sends data using `**/tunnel/{tunid}:write`.
+5. Tunnel communication **starts with the first `write` call**.
+6. All responses to `**/tunnel/{tunid}:write`:
+   - Use the **original request ID** from the first `write` call
+   - Include an incrementing `SeqNo`
+
+### Request ID Handling
+
+- The request ID from the **first** `write` call **must be reused**.
+- The request ID of subsequent `write` calls is **not currently validated**.
+
+### Message Loss Detection
+
+- `SeqNo` is used to detect **lost messages**, especially over unreliable transports (e.g., CAN bus, serial).
+- **No retransmission or correction mechanism** is currently defined.
+
+---
+
+### Tunnel Closure Conditions
+
+The tunnel is closed when any of the following occur:
+
+- A call to `**/tunnel/{tunid}:close`
+- Either side sends an `RpcError` message
+- No data is exchanged for **1 minute**
+
+---
+
+### Tunnel Lifecycle Signals
+
+- Tunnel creation and destruction are announced via the  
+  `**/tunnel/{tunid}:ls:lsmod` signal
+
