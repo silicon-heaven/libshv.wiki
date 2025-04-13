@@ -20,6 +20,7 @@ Result concatenation:
 1. The tunnel data exchange is started by first `**/tunnel/tunid:write` call.
 1. All responses to `**/tunnel/tunid:write` are send with request-id of first call, but with increasing `SeqNo` attribute value
 1. Request-id of subsequent `**/tunnel/tunid:write` calls is not checked currently, request-id og first `write` should be reused. 
+1. `SeqNo` is used just to check, that some message tunneled was not lost. This should not happen on TCP, but it might happen on CAN bus or Serial port. There is not correction mechanism defined when message lost occurs.
 1. Tunnel is closed when:
    1. `**/tunnel/tunid:close` is called
    1. RpcError message is sent by one of side
