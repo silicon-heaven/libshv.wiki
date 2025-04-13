@@ -3,7 +3,8 @@
 ## ❌ Issue with `rcid`
 
 The `rcid` (request ID) concept is flawed.  
-The caller cannot reliably distinguish between responses to its own requests and responses related to tunnel or multipart messages.  
+The caller cannot reliably distinguish between responses to its own requests and responses related to tunnel or multipart messages
+The issue is that it is not possible to generate a unique `rqid` for the response based on `rcid`, as the tunnel side may already be using the same `rqid` for its own RpcCalls.
 This introduces a potential **request ID collision**.
 
 ---
