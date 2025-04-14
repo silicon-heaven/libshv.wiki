@@ -15,9 +15,8 @@ This introduces a potential **request ID collision**.
 
 1. The client sends a request (e.g., `foo/bar:baz`) with a request ID (e.g., `123`).
 2. The device may respond with **multiple parts**, each with:
-   - `SeqNo`: A sequential number starting at `0`
-   - `Part`: Set to `true` for all intermediate parts
-3. The **final part** has `Part` set to `false`, or the attribute may be omitted (defaults to `false`).
+   - `SeqNo`: A sequential number starting at `0`. It is set to `true` for all intermediate parts.
+3. The **final part** has `SeqNo` missing, what is compatible with single-part response.
 
 ### Result Concatenation Rules
 
